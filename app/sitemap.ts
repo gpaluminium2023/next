@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { blogPosts } from "@/lib/blog-posts";
 import { locations } from "@/lib/locations-data";
+import { materialGuides } from "@/lib/roofing-material-guides";
+import { publicArticleSlug } from "@/lib/article-slugs";
 import { prisma } from "@/lib/prisma";
 import { blackFridayOffer } from "@/lib/promo";
 import { durationSeconds, watchPagePath, watchPageVideos } from "@/lib/videos-data";
@@ -18,6 +20,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
+    ...materialGuides.map(({ slug }) => ({ url: `${BASE_URL}/resources/${slug}` })),
     {
       url: `${BASE_URL}/`,
       lastModified: new Date(),
@@ -183,7 +186,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true },
   });
   const articleRoutes: MetadataRoute.Sitemap = publishedArticles.map((article) => ({
-    url: `${BASE_URL}/articles/${article.slug}`,
+    url: `${BASE_URL}/articles/${publicArticleSlug(article.slug)}`,
     lastModified: article.updatedAt,
     changeFrequency: "monthly" as const,
     priority: 0.8,

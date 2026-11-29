@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { TikTokEmbed } from "@/components/tiktok-embed";
-import { galleryVideos, videoObjectJsonLd, watchPagePath } from "@/lib/videos-data";
+import { galleryVideos, hasWatchPage, videoObjectJsonLd, watchPagePath } from "@/lib/videos-data";
 import { siteIdentity } from "@/lib/site-identity";
 import { prisma } from "@/lib/prisma";
 
@@ -359,12 +359,12 @@ export default async function GalleryPage() {
                       {video.category}
                     </p>
                     <p className="text-sm font-medium mt-0.5">{video.title}</p>
-                    {video.transcript && (
+                    {hasWatchPage(video) && (
                       <Link
                         href={watchPagePath(video)}
                         className="mt-2 inline-block text-xs text-accent underline"
                       >
-                        Watch with transcript &rarr;
+                        {video.transcript ? "Watch with transcript" : "Watch with visual description"} &rarr;
                       </Link>
                     )}
                   </div>

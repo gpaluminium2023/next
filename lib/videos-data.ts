@@ -24,6 +24,7 @@ export interface GalleryVideo {
   tiktokVideoId?: string;
   /** Defaults to landscape. Portrait clips are 9:16 phone footage. */
   orientation?: "landscape" | "portrait";
+  dimensions?: { width: number; height: number };
   /**
    * Spoken words, cleaned up from a Whisper transcript. A video with a
    * transcript gets its own watch page at /videos/[id], where the video is
@@ -32,6 +33,9 @@ export interface GalleryVideo {
    * something to quote.
    */
   transcript?: string;
+  /** A description of visible action for clips supplied without narration. */
+  visualDescription?: string;
+  buyerGuide?: { href: string; label: string };
   /** BCP 47 language of the speech, e.g. "en-NG" or "pcm" (Nigerian Pidgin). */
   inLanguage?: string;
   /** Store product the video sells. Watch pages show its price and a buy button. */
@@ -39,8 +43,9 @@ export interface GalleryVideo {
 }
 
 /** Videos that have their own watch page (/videos/[id]). */
-export const watchPageVideos = (): GalleryVideo[] =>
-  galleryVideos.filter((video) => Boolean(video.transcript));
+export const hasWatchPage = (video: GalleryVideo) => Boolean(video.transcript || video.visualDescription);
+
+export const watchPageVideos = (): GalleryVideo[] => galleryVideos.filter(hasWatchPage);
 
 export const watchPagePath = (video: GalleryVideo) => `/videos/${video.id}`;
 
@@ -65,7 +70,8 @@ export function videoObjectJsonLd(video: GalleryVideo, siteUrl: string) {
     uploadDate: video.uploadDate,
     duration: video.duration,
     contentUrl: `${siteUrl}${video.contentUrl}`,
-    ...(video.transcript ? { transcript: video.transcript, url: `${siteUrl}${watchPagePath(video)}` } : {}),
+    ...(hasWatchPage(video) ? { url: `${siteUrl}${watchPagePath(video)}` } : {}),
+    ...(video.transcript ? { transcript: video.transcript } : {}),
     ...(video.inLanguage ? { inLanguage: video.inLanguage } : {}),
     ...(video.tiktokVideoId
       ? { embedUrl: `https://www.tiktok.com/embed/v2/${video.tiktokVideoId}` }
@@ -77,6 +83,33 @@ export function videoObjectJsonLd(video: GalleryVideo, siteUrl: string) {
 // in docs/factory-video-assets.md. Four of the five also appear on the
 // homepage; listing them here is what earns them a VideoObject entry.
 export const galleryVideos: GalleryVideo[] = [
+  {
+    id: "aluzinc-long-span-sheet-handling",
+    dimensions: { width: 816, height: 464 },
+    title: "Aluzinc coil and long-span roofing sheets in the workshop",
+    description: "Compare the edge of an Aluzinc coil with the raised ribs of the finished roofing sheets as workers handle the panels.",
+    category: "Factory & Production",
+    thumbnail: "/videos/aluzinc-long-span-sheet-handling.jpg",
+    contentUrl: "/videos/aluzinc-long-span-sheet-handling.mp4",
+    duration: "PT20S",
+    uploadDate: "2026-11-28",
+    visualDescription: "First, the camera shows a coil edge up close. The view then switches to a light-coloured sheet with raised ribs along its length. Workers steady the panel above a stack of formed sheets.",
+    buyerGuide: { href: "/blog/aluzinc-roofing-sheet-metre-vs-coil-kilogram", label: "Compare Aluzinc sheet and coil quotes" },
+  },
+  {
+    id: "transparent-fiberglass-roofing-profile",
+    dimensions: { width: 464, height: 832 },
+    title: "Transparent fiberglass roofing sheets up close",
+    description: "A close-up of translucent roofing sheets stacked in a yard shows the repeating profile and the light passing through the edges.",
+    category: "Product Demo",
+    thumbnail: "/videos/transparent-fiberglass-roofing-profile.jpg",
+    contentUrl: "/videos/transparent-fiberglass-roofing-profile.mp4",
+    duration: "PT19S",
+    orientation: "portrait",
+    uploadDate: "2026-11-28",
+    visualDescription: "The camera moves along a stack of pale translucent panels. Seen from the end, the ridges of each panel nest together. Light comes through the overlapping edges.",
+    buyerGuide: { href: "/blog/warehouse-skylight-roof-sheet-quote", label: "Prepare a warehouse skylight enquiry" },
+  },
   {
     id: "hero-corrugation",
     title: "Long span sheet leaving the corrugation line",

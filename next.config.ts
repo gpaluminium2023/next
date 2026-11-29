@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/articles/transparent/-roofing/-sheets/-skylights/-nigeria",
+        destination: "/articles/transparent-roofing-sheets-skylights-nigeria",
+        permanent: true,
+      },
+      {
         source: "/about.html",
         destination: "/about",
         permanent: true,

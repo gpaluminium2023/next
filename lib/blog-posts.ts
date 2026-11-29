@@ -1,6 +1,7 @@
 import { gerardNails, gerardNailsUrl, gerardNailsWhatsAppUrl } from "@/lib/nails-content";
 import { siteIdentity } from "@/lib/site-identity";
 import { roofingQuoteGuide } from "@/lib/roofing-quote-guide";
+import { materialBuyingPosts } from "@/lib/roofing-material-guides";
 
 export type FaqItem = {
   question: string;
@@ -34,6 +35,7 @@ const nailsOrderCta = `<div class="blog-callout">
 
 export const blogPosts: BlogPost[] = [
   roofingQuoteGuide,
+  ...materialBuyingPosts,
   {
     slug: "gerard-roofing-nails-wholesale-price-nigeria",
     title: `Gerard Roofing Nails Wholesale Price in Nigeria (2026): ${n.priceDisplay} per ${n.cartonKg}kg Carton`,

@@ -2,11 +2,8 @@
  * Product details supplied by the owner (voice recording, transcribed) for the
  * Black Friday refresh. Shown on /products and /black-friday.
  *
- * Stated exactly as given. Thickness figures came without a unit, so none is
- * added here — don't append "mm" until the owner confirms it. No prices were
- * given for these lines, so none are shown, and they are left out of the
- * Product JSON-LD on /products (a Product without an offer just raises
- * Search Console warnings).
+ * Sheet units are supported by the owner’s November price cards and the
+ * existing Gerard 0.50 mm article. Dated reference prices live in the guides.
  */
 import { gerardNails, gerardNailsUrl } from "@/lib/nails-content";
 
@@ -23,13 +20,15 @@ export const productHighlights: ProductHighlight[] = [
   {
     id: "gerard-roofing-sheets",
     name: "Gerard Roofing Sheets",
-    summary: "Gerard roofing sheets in 0.50 thickness.",
+    summary: "Gerard stone-coated roofing sheets in 0.50 mm thickness.",
+    link: { href: "/articles/quality-0-50-mm-gerard-roofing-sheets-available-in-lagos-nigeria", label: "Read about 0.50 mm Gerard roofing in Lagos" },
     quotePrompt: "My preferred profile and colour are __. I need __ for delivery to __.",
     details: ["Matching an existing roof? Send a photo with your measurements so we can check the profile and colour."],
   },
   {
     id: "transparent-fiberglass-sheets",
     name: "Transparent Fiberglass Sheets",
+    link: { href: "/resources/transparent-fiberglass-sheet-quote", label: "See fiberglass thicknesses and request a quote" },
     summary:
       "Transparent sheets that help bring daylight into warehouses and other spaces.",
     quotePrompt: "The adjoining roof profile is __. I need __ panels in lengths of __, delivered to __.",
@@ -39,10 +38,11 @@ export const productHighlights: ProductHighlight[] = [
     id: "aluzinc-long-span",
     quotePrompt: "I need __ (formed sheets or coils) in __ thickness and colour. My quantity and delivery town are __.",
     name: "Aluzinc Long-Span Roofing",
+    link: { href: "/resources/aluzinc-roofing-quote", label: "See Aluzinc gauges and request a quote" },
     summary:
       "Aluzinc long-span roofing, corrugated to resemble aluminium long-span roofing sheets.",
     details: [
-      "Thicknesses: 0.24, 0.25, 0.28 and 0.30",
+      "Available in 0.24, 0.25, 0.28 and 0.30 mm",
       "Also available in coils",
       "Available in different colours",
     ],

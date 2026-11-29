@@ -39,9 +39,8 @@ export function FactoryVideo({
 }: FactoryVideoProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  // `armed` gates the src attribute. Until it flips, preload="none" plus a
-  // poster means the browser fetches one ~30KB still and nothing else, so a
-  // page carrying five of these only pays for the ones a visitor reaches.
+  // Ambient sources attach near the viewport. Feature clips expose the source
+  // in the rendered page and use preload="none" until the visitor presses play.
   const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -105,7 +104,7 @@ export function FactoryVideo({
       )}
       <video
         ref={videoRef}
-        src={armed ? src : undefined}
+        src={!ambient || armed ? src : undefined}
         poster={poster}
         muted={ambient}
         loop={ambient}
