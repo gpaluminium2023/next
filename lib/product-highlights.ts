@@ -1,3 +1,4 @@
+import { gerardTileOffer } from "@/lib/gerard-tiles";
 /**
  * Product details supplied by the owner (voice recording, transcribed) for the
  * Black Friday refresh. Shown on /products and /black-friday.
@@ -20,7 +21,7 @@ export const productHighlights: ProductHighlight[] = [
   {
     id: "gerard-roofing-sheets",
     name: "Gerard Roofing Sheets",
-    summary: "Gerard stone-coated roofing sheets in 0.50 mm thickness.",
+    summary: gerardTileOffer,
     link: { href: "/articles/quality-0-50-mm-gerard-roofing-sheets-available-in-lagos-nigeria", label: "Read about 0.50 mm Gerard roofing in Lagos" },
     quotePrompt: "My preferred profile and colour are __. I need __ for delivery to __.",
     details: ["Matching an existing roof? Send a photo with your measurements so we can check the profile and colour."],

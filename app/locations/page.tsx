@@ -1,3 +1,4 @@
+import { gerardTiles, gerardTilePrice } from "@/lib/gerard-tiles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, ChevronRight, Phone, Factory } from "lucide-react";
@@ -144,7 +145,7 @@ export default function LocationsPage() {
                 Stone-Coated Tiles
               </p>
               <p className="font-heading font-bold text-2xl">
-                From ₦4,750<span className="text-sm font-normal">/sqm</span>
+                {gerardTilePrice}<span className="text-sm font-normal">/piece · {gerardTiles.thickness}</span>
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { gerardTileOffer, gerardTiles } from "../lib/gerard-tiles";
 /**
  * Seed an initial product catalog from the site's existing hardcoded pricing
  * (app/pricing/page.tsx) and product images (public/images/p*.jpg).
@@ -125,9 +126,8 @@ const products: SeedProduct[] = [
   },
   {
     name: "Gerard Stone Coated Roofing Tiles",
-    slug: "gerard-stone-coated-tiles",
-    description:
-      "Premium imported stone-coated steel roofing tiles from Gerard (New Zealand). Quiet in rain, strong against wind, and adds lasting value to your building.",
+    slug: gerardTiles.slug,
+    description: gerardTileOffer,
     category: "STONE_COATED",
     unit: "piece",
     basePriceKobo: null,
@@ -187,12 +187,12 @@ const products: SeedProduct[] = [
         alt: "Gods Promise Aluminium staff member holding a stone-coated roofing tile in the showroom",
       },
     ],
-    variants: [
-      { label: "Shingle Tiles", priceKobo: nairaToKobo("₦4,750"), inStock: true, sortOrder: 1 },
-      { label: "Bond Tiles", priceKobo: nairaToKobo("₦4,750"), inStock: true, sortOrder: 2 },
-      { label: "Classic Tiles", priceKobo: nairaToKobo("₦4,750"), inStock: true, sortOrder: 3 },
-      { label: "Milano Tiles", priceKobo: nairaToKobo("₦4,750"), inStock: true, sortOrder: 4 },
-    ],
+    variants: gerardTiles.storeProfiles.map((profile, index) => ({
+      label: `${profile} — ${gerardTiles.thickness}`,
+      priceKobo: gerardTiles.priceNaira * 100,
+      inStock: true,
+      sortOrder: index + 1,
+    })),
   },
   // Accessories are NOT seeded here. The generic placeholders this file used to
   // declare (roofing-drive-screws, roofing-seam-bolts, roofing-nails-washers,

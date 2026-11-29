@@ -1,3 +1,4 @@
+import { currentGerardLabel, gerardTiles } from "@/lib/gerard-tiles";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -77,13 +78,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "One of the items in your cart is no longer available" }, { status: 409 });
     }
 
+    let variantId = item.variantId;
     let unitPriceKobo: number;
     let variantLabel: string | null = null;
 
     const branchLabel = branch ? ` at our ${branch.shortName} branch` : "";
 
     if (item.variantId) {
-      const variant = product.variants.find((v) => v.id === item.variantId);
+      let variant = product.variants.find((v) => v.id === item.variantId);
+      if (variant && product.slug === gerardTiles.slug && variant.priceKobo === 0) {
+        const label = currentGerardLabel(variant.label);
+        variant = product.variants.find((candidate) => candidate.label === label && candidate.priceKobo > 0);
+      }
       if (!variant) {
         return NextResponse.json({ error: `${product.name}: selected option not found` }, { status: 409 });
       }
@@ -101,6 +107,7 @@ export async function POST(request: NextRequest) {
         );
       }
       unitPriceKobo = price.priceKobo;
+      variantId = variant.id;
       variantLabel = variant.label;
     } else {
       if (product.variants.length > 0) {
@@ -121,7 +128,7 @@ export async function POST(request: NextRequest) {
 
     resolved.push({
       productId: product.id,
-      variantId: item.variantId,
+      variantId,
       nameSnapshot: product.name,
       variantSnapshot: variantLabel,
       unit: product.unit,

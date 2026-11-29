@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { CartItem, cartItemKey } from "@/lib/store/types";
+import { currentGerardLabel, gerardTiles } from "@/lib/gerard-tiles";
 
 const STORAGE_KEY = "gpa-cart-v1";
 
@@ -32,7 +33,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) {
+          setItems(parsed.map((item: CartItem) => {
+            if (item.slug !== gerardTiles.slug || !item.variantLabel) return item;
+            const label = currentGerardLabel(item.variantLabel);
+            return label === item.variantLabel ? item : {
+              ...item, variantLabel: label, unit: "piece", unitPriceKobo: gerardTiles.priceNaira * 100,
+            };
+          }));
+        }
       }
     } catch {
       // corrupted/old-shape data — start fresh

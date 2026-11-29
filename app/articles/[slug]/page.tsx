@@ -1,3 +1,4 @@
+import { gerardTileOffer } from "@/lib/gerard-tiles";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -154,7 +155,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         {post.slug === "quality-0-50-mm-gerard-roofing-sheets-available-in-lagos-nigeria" && (
           <section className="mt-6 space-y-3 text-sm">
             <h2 className="text-lg font-bold">What should I ask for when ordering in Lagos?</h2>
-            <p>Specify the 0.50 mm sheet, profile, colour and quantity. Ask for the price per piece and the effective cover area so you can compare it with a square-metre quote. For delivery outside Lagos, include the town and state.</p>
+            <p>{gerardTileOffer} Specify the profile, colour and quantity. Ask for the effective cover area so you can compare it with a square-metre quote. For delivery outside Lagos, include the town and state.</p>
             <p><Link className="underline" href="/store/gerard-stone-coated-tiles">Check Gerard tile options</Link> or <Link className="underline" href="/blog/gerard-stone-coated-tiles-price-nigeria-2026">read the Gerard price guide</Link>.</p>
           </section>
         )}

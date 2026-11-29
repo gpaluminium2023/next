@@ -1,3 +1,4 @@
+import { gerardTiles, gerardTilePrice, gerardTileOffer, gerardTileTotal, formatNaira } from "@/lib/gerard-tiles";
 import { gerardNails, gerardNailsUrl, gerardNailsWhatsAppUrl } from "@/lib/nails-content";
 import { siteIdentity } from "@/lib/site-identity";
 import { roofingQuoteGuide } from "@/lib/roofing-quote-guide";
@@ -727,8 +728,8 @@ ${nailsOrderCta}
     body: [],
     bodyHtml: `
 <p>Stone-coated roofing sheets have become one of the most popular premium roofing materials in Nigeria. Their combination of attractive stone-chip aesthetics, excellent durability and superior noise and heat insulation makes them a top choice for high-end residential estates, hotels and commercial buildings. However, prices vary depending on the profile, brand, quality and where you buy. This guide gives you an up-to-date overview of stone-coated roofing sheet prices in Lagos.</p>
-<p>As of early 2026, stone-coated roofing sheet prices in Lagos typically range from ₦4,500 to ₦6,500 per piece depending on the profile and brand. At Gods Promise Aluminium, we supply Gerard stone-coated tiles — a trusted New Zealand brand — with Shingle, Bond, Classic and Milano profiles starting from ₦4,750 per piece. Roman tiles are also available on request. These prices are subject to change based on exchange rates and import costs, so we always recommend calling or sending a WhatsApp message for the most current pricing. For a broader view of how roofing material prices have moved over 2024–2026 and where they are heading, read our <a href="/blog/aluminium-roofing-price-trend-nigeria">aluminium roofing price trend forecast for Nigeria</a>.</p>
-<p>Several factors affect the price of stone-coated roofing sheets. The profile type is the biggest variable — Shingle and Bond tiles tend to be the most affordable, while Roman and Milano profiles carry a slight premium due to their more complex manufacturing process. The colour matters too; standard black tiles are usually cheaper than mixed-colour options because the stone chip coating process for multiple colours requires extra steps.</p>
+<p>${gerardTileOffer} Shingle, Bond, Classic and Milano share the same price. Ask about availability if you need a Roman profile. <a href="/store/gerard-stone-coated-tiles">Choose your tile profile</a>.</p>
+<p>To compare quotes, check how many whole tiles the installer needs, the effective cover area of the chosen profile, and whether the quote includes matching ridges, flashing and delivery.</p>
 <p>Brand reputation plays a significant role in pricing. Genuine Gerard tiles, Decra tiles and other recognised brands are typically more expensive than unbranded or locally coated alternatives. However, the quality difference is substantial. Authentic stone-coated tiles use multiple layers of acrylic coating over natural stone chips bonded to a galvanised steel base, which gives them their 50-year plus lifespan. Cheaper alternatives often use inferior coatings that fade, crack or peel within a few years.</p>
 <p>When buying stone-coated roofing sheets in Lagos, always ask for a sample tile so you can check the weight, coating quality and finish before placing a bulk order. Buy from suppliers who can show you documentation of the brand and origin. Be wary of prices that seem too good to be true — they usually indicate substandard products that will cost you more in the long run through premature replacement.</p>
 <p>Beyond the tiles themselves, budget for accessories including starter kits, ridge caps, hip tiles, valley troughs and roofing nails. These accessories typically add 15 to 20 percent to the total material cost but are essential for a professional, watertight installation. Labour costs for stone-coated tile installation are also higher than for standard aluminium sheets because the tiles require more careful handling and a specific installation technique. See how stone-coated fits into a full project budget in our <a href="/blog/cost-to-roof-4-bedroom-duplex-nigeria-2026">4-bedroom duplex roofing cost breakdown</a>.</p>
@@ -970,12 +971,12 @@ ${nailsOrderCta}
 <table>
   <thead><tr><th>Profile</th><th>Price per piece</th><th>Coverage per piece</th><th>Approx. total (240 m²)</th></tr></thead>
   <tbody>
-    <tr><td>Shingle / Bond</td><td>₦4,750 – ₦5,500</td><td>~0.36 m²</td><td>₦3,167,000 – ₦3,667,000</td></tr>
-    <tr><td>Classic / Milano</td><td>₦5,500 – ₦6,500</td><td>~0.36 m²</td><td>₦3,667,000 – ₦4,333,000</td></tr>
+    <tr><td>Shingle / Bond</td><td>${gerardTilePrice}</td><td>0.36 m² (example)</td><td>${gerardTileTotal(667)}</td></tr>
+    <tr><td>Classic / Milano</td><td>${gerardTilePrice}</td><td>0.36 m² (example)</td><td>${gerardTileTotal(667)}</td></tr>
   </tbody>
 </table>
 
-<p>Stone-coated tile prices are per piece. A standard 4-bedroom duplex of 240 m² requires approximately 667 tiles including 10% wastage allowance. <a href="/products/stone-coated">View our full stone-coated tile range</a>.</p>
+<p>This example uses 667 whole tiles for 240 m² at an assumed 0.36 m² of cover per tile, before wastage. Confirm the cover and cutting allowance for your profile. <a href="/products/stone-coated">View the Gerard tile profiles</a>.</p>
 
 <h2>Labour &amp; Installation Costs (2026 Estimates)</h2>
 <p>Labour accounts for 20–35% of total roofing cost in Nigeria. Rates vary by city, roof complexity, and the installer&apos;s experience:</p>
@@ -1028,7 +1029,7 @@ ${nailsOrderCta}
   <tbody>
     <tr><td><strong>Budget</strong></td><td>Long span 0.45mm</td><td>₦960,000 – ₦1,104,000 + ₦380,000</td><td>₦350,000</td><td><strong>₦1,690,000 – ₦1,834,000</strong></td></tr>
     <tr><td><strong>Mid-range</strong></td><td>Step tile 0.55mm</td><td>₦1,560,000 – ₦1,728,000 + ₦500,000</td><td>₦500,000</td><td><strong>₦2,560,000 – ₦2,728,000</strong></td></tr>
-    <tr><td><strong>Premium</strong></td><td>Stone-coated (Shingle)</td><td>₦3,167,000 + ₦600,000</td><td>₦750,000</td><td><strong>₦4,517,000+</strong></td></tr>
+    <tr><td><strong>Premium</strong></td><td>Stone-coated (Shingle)</td><td>${gerardTileTotal(667)} + ₦600,000</td><td>₦750,000</td><td><strong>${formatNaira(667 * gerardTiles.priceNaira + 1350000)}</strong></td></tr>
   </tbody>
 </table>
 
@@ -1190,7 +1191,7 @@ ${nailsOrderCta}
   </tbody>
 </table>
 
-<p>Despite significant price increases, stone-coated tiles have maintained relative competitiveness against aluminium sheets when measured against their 50-year lifespan. <a href="/products/stone-coated">See our current stone-coated tile range and pricing</a>.</p>
+<p>Despite significant price increases, stone-coated tiles have maintained relative competitiveness against aluminium sheets when measured against their 50-year lifespan. <a href="/products/stone-coated">Current Gerard price: ${gerardTilePrice} per piece at ${gerardTiles.thickness}</a>.</p>
 
 <h2>Price Forecast: What to Expect in Late 2026</h2>
 <p>Based on current market conditions, here is our outlook:</p>
@@ -1454,7 +1455,7 @@ ${nailsOrderCta}
     bodyHtml: `
 <div class="blog-callout">
   <strong>Quick Reference (April 2026 — Lagos Market):</strong><br/>
-  Long span aluminium: <strong>₦3,500 – ₦6,500/m²</strong> · Step tile: <strong>₦5,200 – ₦7,200/m²</strong> · Stone-coated tiles: <strong>₦4,750 – ₦6,500/piece</strong> · Roofing labour: <strong>₦280,000 – ₦900,000</strong> (full install, 3–5 bedroom)
+  Long span aluminium: <strong>₦3,500 – ₦6,500/m²</strong> · Step tile: <strong>₦5,200 – ₦7,200/m²</strong> · Stone-coated tiles: <strong>${gerardTilePrice}/piece (${gerardTiles.thickness} Gerard)</strong> · Roofing labour: <strong>₦280,000 – ₦900,000</strong> (full install, 3–5 bedroom)
 </div>
 
 <p>Building material prices in Nigeria change faster than almost any other cost category. Exchange rate movements, port congestion, and fuel prices can shift roofing sheet prices by 10–20% within a single quarter. This guide captures the <strong>April 2026 market</strong> for all major roofing materials in Lagos — sourced from factory-direct pricing at Gods Promise Aluminium, Alimosho, Lagos.</p>
@@ -1496,16 +1497,16 @@ ${nailsOrderCta}
 <p>For a full comparison of these three profiles, see our guide: <a href="/blog/longspan-vs-steptile-vs-metcopo-comparison">Longspan vs Step Tile vs Metcopo — which is best?</a></p>
 
 <h2>Stone-Coated Roofing Tile Prices — Lagos 2026</h2>
-<p>Stone-coated steel tiles are priced per piece, not per m². One tile covers approximately 0.36 m² (including overlap). Prices below are for Gerard brand tiles supplied by Gods Promise Aluminium:</p>
+<p>${gerardTileOffer} The table uses 0.36 m² coverage as a worked example. Confirm the effective cover for your profile.</p>
 
 <table>
   <thead><tr><th>Profile</th><th>Price per piece</th><th>Coverage</th><th>Approx. cost per m²</th></tr></thead>
   <tbody>
-    <tr><td>Shingle</td><td>₦4,750 – ₦5,200</td><td>0.36 m²</td><td>₦13,200 – ₦14,400</td></tr>
-    <tr><td>Bond</td><td>₦4,750 – ₦5,200</td><td>0.36 m²</td><td>₦13,200 – ₦14,400</td></tr>
-    <tr><td>Classic</td><td>₦5,500 – ₦6,000</td><td>0.36 m²</td><td>₦15,300 – ₦16,700</td></tr>
-    <tr><td>Milano</td><td>₦5,500 – ₦6,000</td><td>0.36 m²</td><td>₦15,300 – ₦16,700</td></tr>
-    <tr><td>Roman</td><td>₦6,000 – ₦6,500</td><td>0.36 m²</td><td>₦16,700 – ₦18,100</td></tr>
+    <tr><td>Shingle</td><td>${gerardTilePrice}</td><td>0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Bond</td><td>${gerardTilePrice}</td><td>0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Classic</td><td>${gerardTilePrice}</td><td>0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Milano</td><td>${gerardTilePrice}</td><td>0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Roman</td><td>${gerardTilePrice}</td><td>0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
   </tbody>
 </table>
 
@@ -1780,14 +1781,15 @@ ${nailsOrderCta}
 <p>Metcopo has a deeper, bolder profile than step tile — covering more area per sheet and creating a distinctive roofline. Commonly specified for commercial buildings, churches, and schools.</p>
 
 <h2>Price List: Stone-Coated Steel Roofing Tiles (per piece)</h2>
+<p>${gerardTileOffer} The table uses 0.36 m² coverage as a worked example. Confirm the effective cover for your profile.</p>
 <table>
   <thead><tr><th>Profile</th><th>Price per piece</th><th>Coverage per piece</th><th>Effective cost per m²</th></tr></thead>
   <tbody>
-    <tr><td>Shingle</td><td>₦4,750 – ₦5,200</td><td>~0.36 m²</td><td>₦13,200 – ₦14,400</td></tr>
-    <tr><td>Bond</td><td>₦4,750 – ₦5,200</td><td>~0.36 m²</td><td>₦13,200 – ₦14,400</td></tr>
-    <tr><td>Classic</td><td>₦5,500 – ₦6,000</td><td>~0.36 m²</td><td>₦15,300 – ₦16,700</td></tr>
-    <tr><td>Milano</td><td>₦5,500 – ₦6,000</td><td>~0.36 m²</td><td>₦15,300 – ₦16,700</td></tr>
-    <tr><td>Roman</td><td>₦6,000 – ₦6,500</td><td>~0.36 m²</td><td>₦16,700 – ₦18,100</td></tr>
+    <tr><td>Shingle</td><td>${gerardTilePrice}</td><td>~0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Bond</td><td>${gerardTilePrice}</td><td>~0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Classic</td><td>${gerardTilePrice}</td><td>~0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Milano</td><td>${gerardTilePrice}</td><td>~0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
+    <tr><td>Roman</td><td>${gerardTilePrice}</td><td>~0.36 m²</td><td>${formatNaira(gerardTiles.priceNaira / 0.36)} (illustrative)</td></tr>
   </tbody>
 </table>
 <p>Stone-coated tiles have a 40–50 year lifespan and come with a manufacturer warranty. They are 3–4× the upfront cost of aluminium sheets but require zero maintenance and dramatically outlast standard aluminium. <a href="/blog/stone-coated-roofing-sheet-prices-lagos">Full stone-coated price guide →</a></p>
@@ -2354,13 +2356,13 @@ ${nailsOrderCta}
     metaTitle:
       "Gerard Stone Coated Tiles Price Nigeria 2026 — Authorized Dealer | GPA",
     metaDescription:
-      "Find current Gerard stone coated roofing tiles prices in Nigeria for 2026. Authorized dealer pricing, profiles, installation cost, and comparison with other stone-coated brands.",
+      `${gerardTileOffer} Compare profiles, calculate a tile subtotal and request delivery from GPA in Lagos.`,
     excerpt:
       "Gerard stone coated tiles are among the most recognized stone-coated roofing brands in Nigeria. This guide covers 2026 dealer prices, available profiles, how Gerard compares to other brands, and what to budget for supply and installation.",
     body: [],
     bodyHtml: `
 <div class="blog-callout">
-  <strong>Quick Price Guide:</strong> Gerard stone coated tiles in Nigeria typically range from <strong>₦4,500 – ₦7,500 per m²</strong> (supply only) depending on profile and thickness. For a 3-bedroom bungalow (120–160 m²), budget ₦540,000 – ₦1,200,000 for tiles alone. Contact us on <strong>09150459964</strong> for current availability and pricing.
+  <strong>Current dealer price:</strong> ${gerardTileOffer} For example, 100 tiles cost ${gerardTileTotal(100)} before delivery, accessories and installation.
 </div>
 
 <p>Gerard is a New Zealand-originated stone coated roofing tile brand with global distribution, including Nigeria. The tiles use a steel base coated with stone granules pressed into acrylic film — giving the appearance of clay or concrete tiles at a fraction of the weight. They are popular for residential projects in Lagos, Abuja, and Port Harcourt.</p>
@@ -2370,18 +2372,18 @@ ${nailsOrderCta}
 <h2>Gerard Stone Coated Tiles — 2026 Price Guide (Nigeria)</h2>
 
 <table>
-  <thead><tr><th>Profile</th><th>Price per m² (Supply Only)</th><th>Best For</th></tr></thead>
+  <thead><tr><th>Profile</th><th>Price per piece (supply only)</th><th>Best For</th></tr></thead>
   <tbody>
-    <tr><td>Gerard Bond (shake)</td><td>₦4,500 – ₦5,800</td><td>Modern residential, semi-detached homes</td></tr>
-    <tr><td>Gerard Classic (roman)</td><td>₦5,000 – ₦6,500</td><td>Traditional estate houses, duplexes</td></tr>
-    <tr><td>Gerard Eco (lightweight)</td><td>₦4,800 – ₦6,000</td><td>Budget-conscious projects, extensions</td></tr>
-    <tr><td>Gerard Country Shake</td><td>₦5,500 – ₦7,500</td><td>High-end residential, luxury estates</td></tr>
+    <tr><td>Gerard Bond (shake)</td><td>${gerardTilePrice}</td><td>Modern residential, semi-detached homes</td></tr>
+    <tr><td>Gerard Classic</td><td>${gerardTilePrice}</td><td>Traditional estate houses, duplexes</td></tr>
+    <tr><td>Gerard Milano</td><td>${gerardTilePrice}</td><td>Budget-conscious projects, extensions</td></tr>
+    <tr><td>Gerard Shingle</td><td>${gerardTilePrice}</td><td>High-end residential, luxury estates</td></tr>
   </tbody>
 </table>
 
-<p><em>Prices are indicative for Lagos and major cities. Prices vary by supplier margin, exchange rate at time of import, and order quantity. Accessories (ridge caps, hip tiles, trims) are priced separately.</em></p>
+<p><em>GPA supplies ${gerardTiles.thickness} tiles. Confirm profile availability with the sales team. Accessories, labour and delivery are priced separately.</em></p>
 
-<h2>What Drives Gerard Tile Prices in Nigeria?</h2>
+<h2>What affects the delivered cost?</h2>
 
 <p>Gerard tiles are imported — primarily from New Zealand and licensed manufacturing plants in other countries. The landed cost in Nigeria is therefore directly tied to:</p>
 <ul>
@@ -2394,13 +2396,13 @@ ${nailsOrderCta}
 <h2>Gerard vs Other Stone-Coated Brands in Nigeria (2026)</h2>
 
 <table>
-  <thead><tr><th>Brand</th><th>Origin</th><th>Price Range (m²)</th><th>Base Steel Thickness</th><th>Warranty</th></tr></thead>
+  <thead><tr><th>Brand</th><th>Origin</th><th>Supply price (unit shown)</th><th>Base Steel Thickness</th><th>Warranty</th></tr></thead>
   <tbody>
-    <tr><td>Gerard</td><td>New Zealand / licensed</td><td>₦4,500 – ₦7,500</td><td>0.40–0.50mm</td><td>40–50 years (manufacturer)</td></tr>
-    <tr><td>GerardPlus (clones)</td><td>China</td><td>₦2,500 – ₦4,000</td><td>0.30–0.40mm</td><td>No formal warranty</td></tr>
-    <tr><td>Metrotile</td><td>New Zealand</td><td>₦5,000 – ₦8,000</td><td>0.45–0.55mm</td><td>40 years</td></tr>
-    <tr><td>Decra</td><td>USA / licensed</td><td>₦5,500 – ₦9,000</td><td>0.45mm</td><td>50 years</td></tr>
-    <tr><td>Local stone-coated (generic)</td><td>China / Nigeria</td><td>₦2,000 – ₦3,500</td><td>0.25–0.35mm</td><td>5–10 years typically</td></tr>
+    <tr><td>Gerard</td><td>New Zealand / licensed</td><td>${gerardTilePrice} per piece</td><td>${gerardTiles.thickness}</td><td>40–50 years (manufacturer)</td></tr>
+    <tr><td>GerardPlus (clones)</td><td>China</td><td>₦2,500 – ₦4,000 per m²</td><td>0.30–0.40mm</td><td>No formal warranty</td></tr>
+    <tr><td>Metrotile</td><td>New Zealand</td><td>₦5,000 – ₦8,000 per m²</td><td>0.45–0.55mm</td><td>40 years</td></tr>
+    <tr><td>Decra</td><td>USA / licensed</td><td>₦5,500 – ₦9,000 per m²</td><td>0.45mm</td><td>50 years</td></tr>
+    <tr><td>Local stone-coated (generic)</td><td>China / Nigeria</td><td>₦2,000 – ₦3,500 per m²</td><td>0.25–0.35mm</td><td>5–10 years typically</td></tr>
   </tbody>
 </table>
 
@@ -2411,8 +2413,8 @@ ${nailsOrderCta}
 <table>
   <thead><tr><th>Factor</th><th>Gerard Stone Coated</th><th>0.55mm Aluminium (Long Span)</th></tr></thead>
   <tbody>
-    <tr><td>Supply price (m²)</td><td>₦4,500 – ₦7,500</td><td>₦5,800 – ₦6,500</td></tr>
-    <tr><td>Installed price (m²)</td><td>₦8,000 – ₦14,000</td><td>₦7,000 – ₦10,000</td></tr>
+    <tr><td>Supply price</td><td>${gerardTilePrice} per piece</td><td>₦5,800 – ₦6,500 per m²</td></tr>
+    <tr><td>Installed price (m²)</td><td>Quoted by project</td><td>₦7,000 – ₦10,000</td></tr>
     <tr><td>Lifespan</td><td>40–50 years (manufacturer claim)</td><td>25–35 years (0.55mm)</td></tr>
     <tr><td>Weight</td><td>~7 kg/m² (lighter than clay)</td><td>~1.5 kg/m² (much lighter)</td></tr>
     <tr><td>Appearance</td><td>Tile-like, premium estate look</td><td>Modern industrial/corrugated look</td></tr>
@@ -2427,21 +2429,14 @@ ${nailsOrderCta}
 
 <h2>Installation Cost for Gerard Tiles in Lagos (2026)</h2>
 
-<table>
-  <thead><tr><th>Building Type</th><th>Roof Area (m²)</th><th>Supply Cost</th><th>Installation Labour</th><th>Total (approx.)</th></tr></thead>
-  <tbody>
-    <tr><td>3-bed bungalow</td><td>120–160 m²</td><td>₦540,000 – ₦1,200,000</td><td>₦180,000 – ₦320,000</td><td>₦720,000 – ₦1,520,000</td></tr>
-    <tr><td>4-bed duplex</td><td>220–300 m²</td><td>₦990,000 – ₦2,250,000</td><td>₦300,000 – ₦550,000</td><td>₦1,290,000 – ₦2,800,000</td></tr>
-    <tr><td>6-bed luxury mansion</td><td>350–500 m²</td><td>₦1,575,000 – ₦3,750,000</td><td>₦450,000 – ₦850,000</td><td>₦2,025,000 – ₦4,600,000</td></tr>
-  </tbody>
-</table>
+<p>Ask your installer for a tile count. A 300-piece order costs ${gerardTileTotal(300)} for tiles alone. Add separately quoted accessories, labour and delivery to get the total.</p>
 
 <p>Labour rates in Lagos vary depending on the roofer's experience with stone-coated tiles, roof pitch complexity, and site access. Stone-coated tile installation is more labour-intensive than long-span aluminium — budget approximately 20–30% more time per m².</p>
 
 <h2>What to Check When Buying Gerard Tiles in Nigeria</h2>
 <ol>
   <li><strong>Batch documentation</strong> — ask for the importer's clearance papers or product authenticity certificate. Counterfeit "Gerard" tiles are common.</li>
-  <li><strong>Base steel thickness</strong> — genuine Gerard uses 0.40mm or thicker base steel. Verify with a vernier caliper at the cut edge of a tile.</li>
+  <li><strong>Base steel thickness</strong> — GPA supplies ${gerardTiles.thickness} Gerard tiles. Verify with a vernier caliper at the cut edge of a tile.</li>
   <li><strong>Granule adhesion</strong> — run your hand firmly across the surface. Loose granules on a new tile indicate poor manufacturing quality.</li>
   <li><strong>Profile completeness</strong> — confirm all accessories (ridges, hip tiles, barge trims, clips) are in stock before paying. Partial deliveries delay installation and expose the building to weather.</li>
   <li><strong>Warranty registration</strong> — genuine Gerard purchases typically include a warranty registration process with the authorised distributor. Ask how to register before buying.</li>
@@ -2462,7 +2457,7 @@ ${nailsOrderCta}
         question:
           "How much do Gerard stone coated tiles cost in Nigeria in 2026?",
         answer:
-          "Gerard stone coated tiles range from ₦4,500 to ₦7,500 per m² (supply only) in Nigeria in 2026, depending on the profile (Bond, Classic, Eco, Country Shake) and the distributor margin. On a typical 3-bedroom bungalow roof of 130 m², supply cost is approximately ₦585,000 – ₦975,000 before installation labour and accessories.",
+          gerardTileOffer,
       },
       {
         question:
@@ -2473,7 +2468,7 @@ ${nailsOrderCta}
       {
         question: "How do I avoid buying fake Gerard roofing tiles in Nigeria?",
         answer:
-          "Buy from an authorised distributor and ask for batch documentation and import clearance papers. Verify base steel thickness with a caliper — genuine Gerard is 0.40mm or thicker. Check granule adhesion by rubbing firmly: loose granules on a new tile indicate low-quality manufacture. Prices significantly below the market range (under ₦3,500/m²) almost always indicate counterfeit or substandard product.",
+          `Ask for the batch documentation, compare the finish with a showroom sample and confirm the ${gerardTiles.thickness} thickness against the order.`,
       },
       {
         question:
@@ -2485,7 +2480,7 @@ ${nailsOrderCta}
         question:
           "What is the difference between Gerard stone coated tiles and generic stone coated tiles?",
         answer:
-          "Genuine Gerard uses quality-controlled base steel (0.40mm+), precision stone granule adhesion, and carries a formal manufacturer warranty. Generic Chinese-manufactured 'stone coated' tiles often use 0.25–0.35mm base steel, weaker adhesive systems, and carry no manufacturer warranty. They typically cost 40–60% less upfront but may fail within 5–10 years in Nigerian conditions.",
+          "Genuine Gerard uses quality-controlled base steel (the GPA tile is 0.50 mm), precision stone granule adhesion, and carries a formal manufacturer warranty. Generic Chinese-manufactured 'stone coated' tiles often use 0.25–0.35mm base steel, weaker adhesive systems, and carry no manufacturer warranty. They typically cost 40–60% less upfront but may fail within 5–10 years in Nigerian conditions.",
       },
     ],
   },
@@ -2509,7 +2504,7 @@ ${nailsOrderCta}
 
 <table>
   <thead>
-    <tr><th>Profile</th><th>Gauge</th><th>Price per m² (Supply Only)</th><th>Common Use</th></tr>
+    <tr><th>Profile</th><th>Gauge</th><th>Supply price (per m² unless otherwise stated)</th><th>Common Use</th></tr>
   </thead>
   <tbody>
     <tr><td>Long Span</td><td>0.45mm</td><td>₦3,200 – ₦4,200</td><td>Residential — budget builds</td></tr>
@@ -2518,7 +2513,7 @@ ${nailsOrderCta}
     <tr><td>Step Tile</td><td>0.55mm</td><td>₦6,200 – ₦7,200</td><td>Luxury residential, estate developers</td></tr>
     <tr><td>Metcopo</td><td>0.45mm</td><td>₦3,600 – ₦4,600</td><td>Commercial, industrial, modern residential</td></tr>
     <tr><td>Metcopo</td><td>0.55mm</td><td>₦6,000 – ₦7,000</td><td>Heavy commercial, long-service-life builds</td></tr>
-    <tr><td>Stone Coated</td><td>0.40–0.55mm base</td><td>₦4,500 – ₦9,000</td><td>Premium residential, luxury estates</td></tr>
+    <tr><td>Gerard stone-coated</td><td>${gerardTiles.thickness}</td><td>${gerardTilePrice} per piece</td><td>Premium residential, luxury estates</td></tr>
   </tbody>
 </table>
 
@@ -2591,7 +2586,7 @@ ${nailsOrderCta}
         question:
           "How much does aluminum roofing cost per square metre in Nigeria in 2026?",
         answer:
-          "Aluminum roofing sheets in Nigeria range from ₦3,200 to ₦7,500 per m² in 2026, depending on gauge and profile. 0.45mm long span costs ₦3,200–₦4,200/m²; 0.55mm long span costs ₦5,800–₦6,500/m²; step tile and Metcopo at 0.55mm are ₦6,000–₦7,200/m². Stone coated tiles range from ₦4,500–₦9,000/m² depending on brand.",
+          `Aluminum roofing sheets in Nigeria range from ₦3,200 to ₦7,500 per m² in 2026, depending on gauge and profile. 0.45mm long span costs ₦3,200–₦4,200/m²; 0.55mm long span costs ₦5,800–₦6,500/m²; step tile and Metcopo at 0.55mm are ₦6,000–₦7,200/m². ${gerardTileOffer}`,
       },
       {
         question:
@@ -2791,13 +2786,13 @@ ${nailsOrderCta}
 <h2>Cost Component #1 — Stone Coated Tiles (Supply)</h2>
 
 <table>
-  <thead><tr><th>Tile Brand / Origin</th><th>Price per m² (Supply)</th><th>Typical Quality</th></tr></thead>
+  <thead><tr><th>Tile Brand / Origin</th><th>Supply price (unit shown)</th><th>Typical Quality</th></tr></thead>
   <tbody>
-    <tr><td>Gerard (New Zealand / licensed)</td><td>₦4,500 – ₦7,500</td><td>Premium — 0.40mm+ base steel, 40–50yr warranty</td></tr>
-    <tr><td>Metrotile (New Zealand)</td><td>₦5,000 – ₦8,000</td><td>Premium — 0.45mm+ base steel</td></tr>
-    <tr><td>Decra (USA / licensed)</td><td>₦5,500 – ₦9,000</td><td>Premium — 0.45mm base steel, 50yr warranty</td></tr>
-    <tr><td>Mid-range imports (Korea, China A-grade)</td><td>₦3,200 – ₦5,000</td><td>Good — 0.35–0.40mm base steel, 10–20yr expected life</td></tr>
-    <tr><td>Budget generics (China B/C-grade)</td><td>₦2,000 – ₦3,500</td><td>Low — 0.25–0.35mm base steel, granule shedding risk</td></tr>
+    <tr><td>Gerard (New Zealand / licensed)</td><td>${gerardTilePrice} per piece</td><td>Premium — ${gerardTiles.thickness} base steel, 40–50yr warranty</td></tr>
+    <tr><td>Metrotile (New Zealand)</td><td>₦5,000 – ₦8,000 per m²</td><td>Premium — 0.45mm+ base steel</td></tr>
+    <tr><td>Decra (USA / licensed)</td><td>₦5,500 – ₦9,000 per m²</td><td>Premium — 0.45mm base steel, 50yr warranty</td></tr>
+    <tr><td>Mid-range imports (Korea, China A-grade)</td><td>₦3,200 – ₦5,000 per m²</td><td>Good — 0.35–0.40mm base steel, 10–20yr expected life</td></tr>
+    <tr><td>Budget generics (China B/C-grade)</td><td>₦2,000 – ₦3,500 per m²</td><td>Low — 0.25–0.35mm base steel, granule shedding risk</td></tr>
   </tbody>
 </table>
 
@@ -2869,18 +2864,18 @@ ${nailsOrderCta}
 
 <h2>Stone Coated Tiles vs Aluminium — Installed Cost Comparison</h2>
 
-<p>Many clients ask whether stone coated tiles are worth the premium over standard aluminium sheets. Here is a direct comparison for a 3-bedroom bungalow (130 m² roof):</p>
+<p>For a 130 m² example, assume the installer specifies 325 Gerard tiles at 0.40 m² effective cover each, before wastage. Confirm the cover, cutting allowance and final quantity for the selected profile.</p>
 
 <table>
   <thead><tr><th>Cost Item</th><th>Stone Coated (Gerard)</th><th>0.55mm Aluminium Long Span</th></tr></thead>
   <tbody>
-    <tr><td>Material supply</td><td>₦650,000 – ₦1,100,000</td><td>₦754,000 – ₦845,000</td></tr>
+    <tr><td>Material supply</td><td>${gerardTileTotal(325)}</td><td>₦754,000 – ₦845,000</td></tr>
     <tr><td>Accessories</td><td>₦120,000 – ₦250,000</td><td>₦45,000 – ₦85,000</td></tr>
     <tr><td>Battens</td><td>₦104,000 – ₦286,000</td><td>Not required (lays on purlins)</td></tr>
     <tr><td>Labour</td><td>₦250,000 – ₦500,000</td><td>₦130,000 – ₦260,000</td></tr>
-    <tr><td><strong>Total installed</strong></td><td><strong>₦1.12M – ₦2.14M</strong></td><td><strong>₦929K – ₦1.19M</strong></td></tr>
+    <tr><td><strong>Total installed</strong></td><td><strong>${formatNaira(325 * gerardTiles.priceNaira + 474000)} – ${formatNaira(325 * gerardTiles.priceNaira + 1036000)}</strong></td><td><strong>₦929K – ₦1.19M</strong></td></tr>
     <tr><td>Expected lifespan</td><td>40–50 years</td><td>25–35 years</td></tr>
-    <tr><td>Cost per year of life</td><td>₦22,400 – ₦53,500/yr</td><td>₦26,500 – ₦47,600/yr</td></tr>
+    <tr><td>Cost per year of life</td><td>Depends on installation and service life</td><td>₦26,500 – ₦47,600/yr</td></tr>
   </tbody>
 </table>
 

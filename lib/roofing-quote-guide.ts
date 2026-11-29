@@ -1,3 +1,4 @@
+import { gerardTileOffer } from "@/lib/gerard-tiles";
 import type { BlogPost } from "@/lib/blog-posts";
 import { gerardNails, gerardNailsUrl } from "@/lib/nails-content";
 import { blackFridayOffer } from "@/lib/promo";
@@ -20,7 +21,7 @@ ${blackFridayOffer.enabled ? `<div class="blog-callout"><strong>Gods Promise Alu
 
 <h2>What to ask for with each product</h2>
 <p><strong>Aluminium roofing and flat sheets.</strong> For long-span, step tile or Metcopo, ask for the same profile, thickness and quantity on each quote. In Lagos, specify whether you want market standard or caliper-verified thickness. For flat sheets, send the dimensions and quantity your fabricator needs. <a href="/pricing#caliper-standard">Compare the Lagos pricing options</a>.</p>
-<p><strong>Gerard roofing sheets.</strong> For a new roof, send your installer’s material list and the profile and colour you want. For an extension, include a clear photo of the existing roof. Ask the team to identify the profile and list the matching accessories separately. <a href="/products/stone-coated">Compare stone-coated roofing profiles</a>.</p>
+<p><strong>Gerard roofing sheets.</strong> ${gerardTileOffer} For a new roof, send your installer’s material list and the profile and colour you want. For an extension, include a clear photo of the existing roof. Ask the team to identify the profile and list the matching accessories separately. <a href="/products/stone-coated">Compare stone-coated roofing profiles</a>.</p>
 <p><strong>Aluzinc long-span.</strong> Tell the team whether you need formed sheets or coils. For cut sheets, send the number of pieces at each length, the colour and the thickness you want quoted. Ask the supplier to state the thickness unit and effective cover width. A price per sheet only makes sense alongside the area that sheet will cover.</p>
 <p><strong>Transparent fiberglass sheets.</strong> If you want daylight over a workshop or warehouse, identify the bays where your installer plans to use transparent panels. Include the adjoining sheet profile and required lengths so the team can check availability and fit before quoting.</p>
 <p><strong>Gerard roofing nails.</strong> GPA supplies ${gerardNails.packsPerCarton} packs of ${gerardNails.packKg} kg in a ${gerardNails.cartonKg} kg carton. If you are buying for a site, get the quantity from your installer. If you are stocking a shop, send your carton count and delivery town. <a href="${gerardNailsUrl}">Check the nail specification and carton listing</a>.</p>
