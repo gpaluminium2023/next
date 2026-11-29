@@ -1,3 +1,4 @@
+import { gerardTilePrice, gerardTiles } from "@/lib/gerard-tiles";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MessageCircle } from "lucide-react";
@@ -46,10 +47,6 @@ const stepTilesPrices = [
 
 // Priced by sheet quality, not by tile design — Bond, Classic, Shingle and
 // Milano are a finish choice at the same rate. One price nationwide.
-const stoneTilesPrices = [
-  { type: "Thick Quality", price: "₦6,950" },
-  { type: "Light Quality", price: "₦5,750" },
-];
 
 // ── Enugu branch ──────────────────────────────────────────────────────────
 // Branch price list dated 19 April 2026. The Enugu branch prices its own
@@ -111,7 +108,7 @@ export default function PricingPage() {
             Official Price List 2026
           </h1>
           <p className="text-primary-foreground/80 text-base md:text-lg max-w-2xl">
-            All prices are per square metre (sqm). Long span and step tile
+            Sheet prices are per square metre. Gerard tiles are priced per piece. Long span and step tile
             rates are set by each branch, so the Lagos factory, Enugu and Imo
             lists appear separately below; everything else is one price
             nationwide. Prices are subject to change with market conditions —
@@ -252,28 +249,22 @@ export default function PricingPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                Price per sqm · Same price nationwide · Available in Bond, Classic, Shingle and
+                Price per piece · Same price nationwide · Available in Bond, Classic, Shingle and
                 Milano at no extra cost
               </p>
             </div>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Quality</TableHead>
-                  <TableHead className="text-right pr-6">Price / sqm</TableHead>
+                  <TableHead className="pl-6">Thickness</TableHead>
+                  <TableHead className="text-right pr-6">Price / piece</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {stoneTilesPrices.map((row) => (
-                  <TableRow key={row.type}>
-                    <TableCell className="pl-6 font-medium">
-                      {row.type}
-                    </TableCell>
-                    <TableCell className="text-right pr-6 font-semibold">
-                      {row.price}
-                    </TableCell>
-                  </TableRow>
-                ))}
+                <TableRow>
+                  <TableCell className="pl-6 font-medium">{gerardTiles.thickness}</TableCell>
+                  <TableCell className="text-right pr-6 font-semibold">{gerardTilePrice}</TableCell>
+                </TableRow>
               </TableBody>
             </Table>
           </div>
@@ -436,7 +427,7 @@ export default function PricingPage() {
             <p>
               Gods Promise Aluminium supplies aluminium roofing sheets, step
               tiles and stone-coated tiles at competitive factory prices. The
-              tables above show our current rates per square metre for each
+              tables above show the selling unit and current rate for each
               product category and gauge thickness. Standard colours — wine,
               blue, green, grey and brown — are included at the listed price
               with no extra charge.
@@ -513,10 +504,10 @@ export default function PricingPage() {
             <div className="rounded-sm border border-accent/40 bg-card overflow-hidden">
               <div className="px-6 py-4 border-b border-accent/30 bg-accent/5">
                 <h3 className="font-heading uppercase font-bold text-lg">
-                  Stone Tiles
+                  Caliper Stone Tiles
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  All designs · Caliper-verified
+                  For 0.50 mm Gerard tiles, use the per-piece rate in the Gerard table above.
                 </p>
               </div>
               <Table>
@@ -551,7 +542,7 @@ export default function PricingPage() {
             Important Notes
           </h3>
           <ul className="text-sm text-muted-foreground space-y-1.5 list-disc pl-5 mb-6">
-            <li>All prices are per square metre (sqm).</li>
+            <li>Sheet prices are per square metre. Gerard tiles are priced per piece.</li>
             <li>Metcopo design attracts an additional ₦250 per sqm.</li>
             <li>
               Prices are subject to change with market conditions. Always

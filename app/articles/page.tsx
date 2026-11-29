@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 
 import { prisma } from "@/lib/prisma";
+import { publicArticleSlug } from "@/lib/article-slugs";
 
 export const dynamic = "force-dynamic";
 
@@ -78,7 +79,7 @@ export default async function ArticlesIndexPage() {
                   <div className="p-5 flex flex-col flex-1">
                     <h2 className="font-heading font-bold text-base md:text-lg line-clamp-2 mb-2">
                       <Link
-                        href={`/articles/${post.slug}`}
+                        href={`/articles/${publicArticleSlug(post.slug)}`}
                         className="hover:text-accent transition-colors"
                       >
                         {post.title}

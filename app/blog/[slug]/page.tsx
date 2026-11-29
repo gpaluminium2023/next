@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { blogPosts } from "@/lib/blog-posts";
 import { FactoryVideo } from "@/components/factory-video";
-import { getVideo, videoObjectJsonLd, watchPagePath, type GalleryVideo } from "@/lib/videos-data";
+import { getVideo, hasWatchPage, videoObjectJsonLd, watchPagePath, type GalleryVideo } from "@/lib/videos-data";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -232,9 +232,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     }
                   />
                   <p className="mt-2 text-xs font-medium">{video.title}</p>
-                  {video.transcript && (
+                  {hasWatchPage(video) && (
                     <Link href={watchPagePath(video)} className="text-xs text-primary underline">
-                      Watch with transcript
+                      {video.transcript ? "Watch with transcript" : "Watch with visual description"}
                     </Link>
                   )}
                 </li>

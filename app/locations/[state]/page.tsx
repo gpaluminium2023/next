@@ -1,3 +1,4 @@
+import { gerardTiles, gerardTilePrice } from "@/lib/gerard-tiles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -62,7 +63,7 @@ const products = [
     name: "Stone-Coated Roofing Tiles",
     description:
       "Premium Gerard stone-coated tiles in Shingle, Bond, Classic and Milano profiles for a distinctive high-end finish.",
-    startPrice: "₦4,750/sqm",
+    startPrice: `${gerardTilePrice}/piece · ${gerardTiles.thickness}`,
   },
   {
     name: "Flat Aluminium Sheets",

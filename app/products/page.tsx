@@ -1,3 +1,4 @@
+import { gerardTiles, gerardTilePrice } from "@/lib/gerard-tiles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -145,8 +146,8 @@ export default async function ProductsPage() {
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: "NGN",
-            lowPrice: "4750",
-            highPrice: "5200",
+            lowPrice: gerardTiles.priceNaira,
+            highPrice: gerardTiles.priceNaira,
             offerCount: "5",
             availability: "https://schema.org/InStock",
           },
@@ -330,9 +331,9 @@ export default async function ProductsPage() {
               </ul>
               <div className="mt-4 flex items-center gap-1.5 rounded-sm border border-accent/30 bg-accent/5 px-3 py-2">
                 <span className="font-heading text-lg font-bold text-accent">
-                  From &#8358;4,750
+                  {gerardTilePrice}
                 </span>
-                <span className="text-xs text-muted-foreground">/piece</span>
+                <span className="text-xs text-muted-foreground">/piece · {gerardTiles.thickness}</span>
                 <Link
                   href="/products/stone-coated"
                   className="ml-auto text-xs font-semibold text-accent hover:underline"

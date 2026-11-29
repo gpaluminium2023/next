@@ -1,3 +1,4 @@
+import { gerardTiles, gerardTilePrice, gerardTileOffer } from "@/lib/gerard-tiles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
   title:
     "Authorised Gerard Dealer & Certified Installer in Lagos | Stone Coated Roofing Tile Prices",
   description:
-    "Authorised Gerard dealer and certified Gerard installer in Lagos. Buy and fit genuine Gerard stone-coated roofing tiles — Shingle, Bond, Classic, Milano & Roman profiles from ₦4,750/piece. 50-year warranty, nationwide delivery.",
+    `Authorised Gerard dealer and certified Gerard installer in Lagos. Buy and fit genuine Gerard stone-coated roofing tiles — Shingle, Bond, Classic, Milano & Roman profiles in ${gerardTiles.thickness} at ${gerardTilePrice}/piece. 50-year warranty, nationwide delivery.`,
   openGraph: {
     title:
       "Stone Coated Roofing Tiles — Gerard Shingle, Bond, Classic & Milano | Gods Promise Aluminium",
@@ -103,7 +104,7 @@ export const metadata: Metadata = {
     title:
       "Stone Coated Roofing Sheet Prices in Lagos | Gerard Tiles",
     description:
-      "Buy genuine Gerard stone-coated tiles from ₦4,750/piece. Shingle, Bond, Classic, Milano & Roman profiles. 50-year warranty.",
+      `Buy genuine Gerard stone-coated tiles in ${gerardTiles.thickness} at ${gerardTilePrice}/piece. Shingle, Bond, Classic, Milano & Roman profiles. 50-year warranty.`,
     images: ["/core-products/stonetiles.jpg"],
   },
 };
@@ -129,8 +130,8 @@ export default async function StoneCoatedPage() {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "NGN",
-      lowPrice: "4750",
-      highPrice: "5200",
+      lowPrice: gerardTiles.priceNaira,
+      highPrice: gerardTiles.priceNaira,
       offerCount: "5",
       availability: "https://schema.org/InStock",
       seller: {
@@ -209,7 +210,7 @@ export default async function StoneCoatedPage() {
   const faqs = [
     {
       q: "How much do stone-coated roofing tiles cost in Lagos?",
-      a: "Prices start from ₦4,750 per piece at Gods Promise Aluminium for Gerard tiles. Final pricing depends on the profile, quantity and current exchange rates. Contact us for today's exact prices.",
+      a: gerardTileOffer,
     },
     {
       q: "Are stone-coated tiles better than aluminium roofing sheets?",
@@ -367,9 +368,9 @@ export default async function StoneCoatedPage() {
             </p>
             <div className="flex items-center gap-2 rounded-sm border border-accent/30 bg-accent/10 p-4">
               <span className="font-heading text-2xl font-bold text-accent sm:text-3xl">
-                From ₦4,750
+                {gerardTilePrice}
               </span>
-              <span className="text-sm text-muted-foreground">/piece</span>
+              <span className="text-sm text-muted-foreground">/piece · {gerardTiles.thickness}</span>
             </div>
           </div>
         </div>
@@ -467,8 +468,7 @@ export default async function StoneCoatedPage() {
             Stone-Coated Tile Prices in Lagos
           </h2>
           <p className="mb-8 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Prices vary by profile, colour and current exchange rates. Contact
-            us for the most accurate quote for your project.
+            {gerardTileOffer} Ask us to confirm profile availability and delivery.
           </p>
           <div className="overflow-hidden rounded-sm border border-border bg-card">
             <table className="w-full text-sm">
@@ -478,7 +478,7 @@ export default async function StoneCoatedPage() {
                     Profile
                   </th>
                   <th className="px-4 py-3 text-left font-heading text-xs font-bold uppercase tracking-wider">
-                    Starting Price
+                    Price per piece
                   </th>
                   <th className="px-4 py-3 text-left font-heading text-xs font-bold uppercase tracking-wider">
                     Coverage
@@ -489,27 +489,22 @@ export default async function StoneCoatedPage() {
                 {[
                   {
                     profile: "Shingle",
-                    price: "₦4,750",
                     coverage: "~0.42 m²/piece",
                   },
                   {
                     profile: "Bond",
-                    price: "₦4,750",
                     coverage: "~0.42 m²/piece",
                   },
                   {
                     profile: "Classic",
-                    price: "₦4,900",
                     coverage: "~0.42 m²/piece",
                   },
                   {
                     profile: "Milano",
-                    price: "₦5,100",
                     coverage: "~0.40 m²/piece",
                   },
                   {
                     profile: "Roman",
-                    price: "₦5,200",
                     coverage: "~0.38 m²/piece",
                   },
                 ].map((row) => (
@@ -519,7 +514,7 @@ export default async function StoneCoatedPage() {
                   >
                     <td className="px-4 py-3 font-medium">{row.profile}</td>
                     <td className="px-4 py-3 font-heading font-bold text-accent">
-                      {row.price}
+                      {gerardTilePrice}
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {row.coverage}
@@ -532,7 +527,7 @@ export default async function StoneCoatedPage() {
           <p className="mt-4 text-xs text-muted-foreground">
             Prices are per piece and exclude delivery. Accessories (ridge caps,
             hip tiles, valley troughs, starter kits) add approximately 15–20% to
-            total material cost. Prices updated January 2026.
+            total material cost.
           </p>
         </div>
       </section>

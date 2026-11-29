@@ -1,7 +1,10 @@
+import { gerardTileOffer } from "@/lib/gerard-tiles";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { fiberglassSlug, legacyFiberglassSlug, publicArticleSlug } from '@/lib/article-slugs';
+import { materialGuides } from '@/lib/roofing-material-guides';
 
 import { prisma } from "@/lib/prisma";
 import { ogImageUrl, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT } from "@/lib/og-image";
@@ -17,8 +20,9 @@ interface ArticlePageProps {
 }
 
 async function getArticle(slug: string) {
-  const row = await prisma.blogPost.findUnique({
-    where: { slug, published: true },
+  if (slug === legacyFiberglassSlug) permanentRedirect(`/articles/${fiberglassSlug}`);
+  const findPublished = (lookupSlug: string) => prisma.blogPost.findUnique({
+    where: { slug: lookupSlug, published: true },
     select: {
       slug: true,
       title: true,
@@ -30,9 +34,11 @@ async function getArticle(slug: string) {
       body: true,
     },
   });
+  const row = await findPublished(slug) ?? (slug === fiberglassSlug ? await findPublished(legacyFiberglassSlug) : null);
   if (!row) return null;
   return {
     ...row,
+    slug: publicArticleSlug(row.slug),
     date: row.date instanceof Date ? row.date.toISOString() : String(row.date),
     body: Array.isArray(row.body) ? (row.body as string[]) : [],
   };
@@ -87,6 +93,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const post = await getArticle(slug);
 
   if (!post) notFound();
+  const relatedGuide = materialGuides.find((guide) => guide.articleSlug === post.slug);
 
   return (
     <div className="bg-linear-to-b from-primary/5 via-background to-background">
@@ -133,6 +140,25 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           ))}
         </div>
 
+        {relatedGuide && (
+          <p className="mt-6 text-sm">
+            <Link href={`/resources/${relatedGuide.slug}`} className="text-primary underline">{relatedGuide.title}</Link>
+          </p>
+        )}
+        {post.slug === "water-connector-gutter-accessories-nigeria" && (
+          <p className="mt-6 text-sm">
+            <Link href="/blog/box-profile-gutter-quote-checklist" className="text-primary underline">
+              Which gutter fittings should I include in my enquiry?
+            </Link>
+          </p>
+        )}
+        {post.slug === "quality-0-50-mm-gerard-roofing-sheets-available-in-lagos-nigeria" && (
+          <section className="mt-6 space-y-3 text-sm">
+            <h2 className="text-lg font-bold">What should I ask for when ordering in Lagos?</h2>
+            <p>{gerardTileOffer} Specify the profile, colour and quantity. Ask for the effective cover area so you can compare it with a square-metre quote. For delivery outside Lagos, include the town and state.</p>
+            <p><Link className="underline" href="/store/gerard-stone-coated-tiles">Check Gerard tile options</Link> or <Link className="underline" href="/blog/gerard-stone-coated-tiles-price-nigeria-2026">read the Gerard price guide</Link>.</p>
+          </section>
+        )}
         <p className="mt-8 text-sm">
           Need today&apos;s aluminium roofing sheet price in Lagos or anywhere in
           Nigeria? Visit our{" "}

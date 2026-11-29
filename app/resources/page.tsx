@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { blogPosts } from '@/lib/blog-posts';
+import { materialGuides } from '@/lib/roofing-material-guides';
 
 export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
@@ -64,6 +65,18 @@ export default function ResourcesPage() {
                 homeowners, contractors and dealers.
               </p>
               <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                {materialGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link href={`/resources/${guide.slug}`} className="text-accent underline-offset-2 hover:underline">
+                      {guide.title}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/articles/water-connector-gutter-accessories-nigeria" className="text-accent underline-offset-2 hover:underline">
+                    PVC gutter, downpipe and water-connector parts chart
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/faq"

@@ -8,8 +8,8 @@ import { NailsOrderBox } from "@/components/nails/nails-order-box";
 import { siteIdentity } from "@/lib/site-identity";
 import { GERARD_NAIL_SLUG, gerardNailsPosts, gerardNailsUrl } from "@/lib/nails-content";
 import {
-  galleryVideos,
   getVideo,
+  hasWatchPage,
   videoObjectJsonLd,
   watchPagePath,
   watchPageVideos,
@@ -22,8 +22,7 @@ import {
  * Google only indexes a video in video results when it is the page's main
  * subject. A clip tucked under a product or a gallery grid gets the page
  * indexed but rarely the video. These pages exist for that reason, and the
- * visible transcript gives search and answer engines the spoken words as
- * text. Only videos with a transcript get one (see watchPageVideos).
+ * page includes a transcript for speech or a description for silent footage.
  */
 
 interface VideoPageProps {
@@ -38,7 +37,7 @@ export function generateStaticParams() {
 
 function getWatchableVideo(id: string): GalleryVideo | undefined {
   const video = getVideo(id);
-  return video?.transcript ? video : undefined;
+  return video && hasWatchPage(video) ? video : undefined;
 }
 
 export async function generateMetadata({ params }: VideoPageProps): Promise<Metadata> {
@@ -64,8 +63,8 @@ export async function generateMetadata({ params }: VideoPageProps): Promise<Meta
         {
           url: `${siteIdentity.siteUrl}${video.contentUrl}`,
           type: "video/mp4",
-          width: portrait ? 720 : 1280,
-          height: portrait ? 1280 : 720,
+          width: video.dimensions?.width ?? (portrait ? 720 : 1280),
+          height: video.dimensions?.height ?? (portrait ? 1280 : 720),
         },
       ],
     },
@@ -86,8 +85,8 @@ export default async function VideoPage({ params }: VideoPageProps) {
   const siteUrl = siteIdentity.siteUrl;
   const sellsNails = video.productSlug === GERARD_NAIL_SLUG;
   const portrait = video.orientation === "portrait";
-  const related = galleryVideos.filter(
-    (other) => other.id !== video.id && other.transcript && other.productSlug === video.productSlug,
+  const related = watchPageVideos().filter(
+    (other) => other.id !== video.id && video.productSlug && other.productSlug === video.productSlug,
   );
 
   const videoJsonLd = {
@@ -149,14 +148,22 @@ export default async function VideoPage({ params }: VideoPageProps) {
             {sellsNails && <NailsOrderBox />}
 
             <section className="mt-8">
-              <h2 className="mb-3 font-heading text-lg font-bold uppercase">Transcript</h2>
+              <h2 className="mb-3 font-heading text-lg font-bold uppercase">
+                {video.transcript ? "Transcript" : "What the video shows"}
+              </h2>
               <p
                 lang={video.inLanguage}
                 className="whitespace-pre-line rounded-sm border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground"
               >
-                {video.transcript}
+                {video.transcript ?? video.visualDescription}
               </p>
             </section>
+
+            {video.buyerGuide && (
+              <Link href={video.buyerGuide.href} className="mt-5 inline-block text-sm text-accent underline">
+                {video.buyerGuide.label}
+              </Link>
+            )}
 
             {sellsNails && (
               <section className="mt-8 text-sm">

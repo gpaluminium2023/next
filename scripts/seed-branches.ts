@@ -186,91 +186,6 @@ const branchPriceLists: { branchSlug: string; prices: BranchVariantSeed[] }[] = 
   { branchSlug: "imo", prices: withMetcopo(imoPrices) },
 ];
 
-// ── National catalogue corrections ────────────────────────────────────────
-// Stone-coated has two independent axes: the tile design (Bond / Classic /
-// Shingle / Milano) and the sheet quality (Thick / Light). Price depends only
-// on quality, but the customer has to state both — the branch needs to know
-// which design to pull off the rack.
-//
-// ProductVariant carries a single label, so the two axes are expanded into one
-// variant per combination. Eight rows, no schema change, and the design and
-// quality both land in the order's variantSnapshot.
-const STONE_COATED_DESIGNS = ["Bond", "Classic", "Milano", "Shingle"];
-const STONE_COATED_QUALITIES = [
-  { name: "Thick", priceKobo: naira(6_950) },
-  { name: "Light", priceKobo: naira(5_750) },
-];
-
-const stoneCoatedNationalPrices = STONE_COATED_DESIGNS.flatMap((design) =>
-  STONE_COATED_QUALITIES.map((quality) => ({
-    label: `${design} — ${quality.name} Quality`,
-    priceKobo: quality.priceKobo,
-    createIfMissing: true,
-  })),
-);
-
-// Superseded by the combinations above: the original design-only rows, and the
-// quality-only rows an earlier run of this script created. Zeroed rather than
-// deleted so order history stays intact — a ₦0 variant is hidden everywhere.
-const stoneCoatedRetiredLabels = [
-  "Shingle Tiles",
-  "Bond Tiles",
-  "Classic Tiles",
-  "Milano Tiles",
-  "Thick Quality",
-  "Light Quality",
-];
-
-/**
- * Put the stone-coated product on its two national quality prices and retire
- * the old per-design variants.
- */
-async function applyStoneCoatedNationalPrices() {
-  const product = await prisma.product.findUnique({
-    where: { slug: "gerard-stone-coated-tiles" },
-    include: { variants: true },
-  });
-  if (!product) {
-    console.log("\n✗ gerard-stone-coated-tiles not found — stone-coated prices unchanged");
-    return;
-  }
-
-  console.log("\nstone-coated (national):");
-
-  let sortOrder = 0;
-  for (const target of stoneCoatedNationalPrices) {
-    sortOrder += 1;
-    const existing = product.variants.find((v) => v.label === target.label);
-    if (existing) {
-      await prisma.productVariant.update({
-        where: { id: existing.id },
-        data: { priceKobo: target.priceKobo, inStock: true, sortOrder },
-      });
-    } else if (target.createIfMissing) {
-      await prisma.productVariant.create({
-        data: {
-          productId: product.id,
-          label: target.label,
-          priceKobo: target.priceKobo,
-          inStock: true,
-          sortOrder,
-        },
-      });
-    }
-    console.log(`  ✓ ${target.label} — ₦${(target.priceKobo / 100).toLocaleString("en-NG")}`);
-  }
-
-  for (const label of stoneCoatedRetiredLabels) {
-    const existing = product.variants.find((v) => v.label === label);
-    if (!existing || existing.priceKobo === 0) continue;
-    await prisma.productVariant.update({
-      where: { id: existing.id },
-      data: { priceKobo: 0, inStock: false },
-    });
-    console.log(`  – ${label} retired (₦0, hidden — delete in /admin/products if unwanted)`);
-  }
-}
-
 /** Leading gauge number in a variant label: "0.55MMA" -> 0.55. */
 function gaugeOf(label: string): number | null {
   const match = label.match(/^([\d.]+)\s*MM/i);
@@ -474,7 +389,6 @@ async function main() {
 
   console.log(`\n${priced}/${expected} branch prices written.`);
 
-  await applyStoneCoatedNationalPrices();
   await reportPriceInversions();
 
   if (createdVariants.length > 0) {
