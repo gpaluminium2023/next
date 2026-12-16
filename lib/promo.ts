@@ -13,7 +13,7 @@
  * (the /black-friday page then tells visitors the offer has ended).
  */
 export const blackFridayOffer = {
-  enabled: true,
+  enabled: false,
   name: "Black Friday",
   discountPercent: 2,
   discountLabel: "2% off",

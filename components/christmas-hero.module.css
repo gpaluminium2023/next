@@ -238,6 +238,7 @@
   font-size: clamp(1rem, 2.1vw, 1.25rem);
   line-height: 1.55;
   color: rgb(246 239 217 / 92%);
+  text-wrap: balance;
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
@@ -386,6 +387,12 @@
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 26rem) {
+  .kicker { letter-spacing: 0.1em; font-size: 0.9rem; white-space: nowrap; }
+  .kicker::before, .kicker::after { display: none; }
+  .blessing { font-size: 0.95rem; }
 }
 
 @media (max-width: 40rem) {
