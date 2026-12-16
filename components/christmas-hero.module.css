@@ -44,6 +44,9 @@
     radial-gradient(ellipse 70% 55% at 50% 30%, #17563f 0%, #0e3b2c 55%, #072a1e 100%);
 }
 
+/* /christmas: no house or card below, so give the copy room to breathe. */
+.compact { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+
 /* Thin gold keyline inset from the edges, like the flyer. */
 .frame {
   position: absolute;

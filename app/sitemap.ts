@@ -5,7 +5,7 @@ import { locations } from "@/lib/locations-data";
 import { materialGuides } from "@/lib/roofing-material-guides";
 import { publicArticleSlug } from "@/lib/article-slugs";
 import { prisma } from "@/lib/prisma";
-import { blackFridayOffer } from "@/lib/promo";
+import { blackFridayOffer, christmasSeason } from "@/lib/promo";
 import { durationSeconds, watchPagePath, watchPageVideos } from "@/lib/videos-data";
 
 const BASE_URL =
@@ -53,6 +53,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(),
             changeFrequency: "weekly" as const,
             priority: 0.8,
+          },
+        ]
+      : []),
+    // Listed only while the Christmas look is on (siteSeason in lib/promo.ts).
+    ...(christmasSeason.enabled
+      ? [
+          {
+            url: `${BASE_URL}/christmas`,
+            lastModified: new Date(),
+            changeFrequency: "weekly" as const,
+            priority: 0.5,
           },
         ]
       : []),
