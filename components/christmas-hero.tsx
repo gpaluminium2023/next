@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 
 import { christmasDisplay } from "@/lib/christmas-font";
 import { blackFridayOffer, christmasSeason } from "@/lib/promo";
+import { christmasCategories } from "@/lib/christmas-categories";
+import { siteIdentity } from "@/lib/site-identity";
 import styles from "./christmas-hero.module.css";
 
 // Deterministic values (no Math.random) so server and client markup match.
@@ -34,12 +36,6 @@ const baubles = [
   { side: "right", at: "5.5%", w: "clamp(2.75rem, 5.4vw, 4.5rem)", string: 120, color: "red", delay: "-3s" },
 ] as const;
 
-const categories = [
-  { title: "Aluminium roofing sheets", items: "Long span • Step tile • Metcopo", href: "/store?category=SHEETS" },
-  { title: "Stone-coated Gerard roofing", items: "Shingle • Milano • Classic • Bond", href: "/products/stone-coated" },
-  { title: "Rainwater systems", items: "Gutters • Downpipes • Connectors", href: "/contact" },
-  { title: "Roofing accessories", items: "Nails • Screws • Sealants • Flashings", href: "/store?category=ACCESSORIES" },
-];
 
 function Bauble({ color, string }: { color: "red" | "gold"; string: number }) {
   const [light, mid, dark] =
@@ -154,13 +150,17 @@ function House() {
   );
 }
 
-export function ChristmasHero() {
+/**
+ * `compact` is the /christmas page version: same sky, no house or product card,
+ * and a call button in place of the store link.
+ */
+export function ChristmasHero({ compact = false }: { compact?: boolean }) {
   const { greeting, subGreeting, blessing, thanks, motto } = christmasSeason;
   const [first, second] = greeting.split(" ");
 
   return (
     <section
-      className={`${styles.hero} ${christmasDisplay.variable}`}
+      className={`${styles.hero} ${compact ? styles.compact : ""} ${christmasDisplay.variable}`}
       aria-labelledby="christmas-title"
     >
       <div className={styles.frame} aria-hidden="true" />
@@ -230,9 +230,15 @@ export function ChristmasHero() {
           <Link href="/contact" className={styles.primary}>
             Get a quote <ArrowRight size={18} aria-hidden="true" />
           </Link>
-          <Link href="/store" className={styles.secondary}>
-            Shop online
-          </Link>
+          {compact ? (
+            <a href={`tel:${siteIdentity.phoneE164}`} className={styles.secondary}>
+              Call {siteIdentity.phoneDisplay}
+            </a>
+          ) : (
+            <Link href="/store" className={styles.secondary}>
+              Shop online
+            </Link>
+          )}
         </div>
 
         {blackFridayOffer.enabled && (
@@ -244,23 +250,27 @@ export function ChristmasHero() {
         )}
       </div>
 
-      <div className={styles.house}>
-        <House />
-      </div>
+      {!compact && (
+        <>
+          <div className={styles.house}>
+            <House />
+          </div>
 
-      <div className={styles.card}>
-        <h2 className={styles.cardTitle}>Quality roofing materials</h2>
-        <div className={styles.grid}>
-          {categories.map((c) => (
-            <Link key={c.title} href={c.href} className={styles.cell}>
-              <span className={styles.cellTitle}>{c.title}</span>
-              <span className={styles.cellList}>{c.items}</span>
-            </Link>
-          ))}
-        </div>
-        <p className={styles.services}>Supply • Installation • Nationwide delivery</p>
-        <p className={styles.branches}>Lagos • Enugu • Imo</p>
-      </div>
+          <div className={styles.card}>
+            <h2 className={styles.cardTitle}>Quality roofing materials</h2>
+            <div className={styles.grid}>
+              {christmasCategories.map((c) => (
+                <Link key={c.title} href={c.href} className={styles.cell}>
+                  <span className={styles.cellTitle}>{c.title}</span>
+                  <span className={styles.cellList}>{c.items}</span>
+                </Link>
+              ))}
+            </div>
+            <p className={styles.services}>Supply • Installation • Nationwide delivery</p>
+            <p className={styles.branches}>Lagos • Enugu • Imo</p>
+          </div>
+        </>
+      )}
     </section>
   );
 }

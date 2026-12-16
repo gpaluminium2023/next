@@ -25,7 +25,13 @@ export function SiteFooter() {
             <span aria-hidden="true"> ✦</span>
           </p>
           <p className="mt-1 text-sm text-[#f6efd9]/85">
-            {christmasSeason.thanks} {christmasSeason.motto}.
+            {christmasSeason.thanks} {christmasSeason.motto}.{" "}
+            <Link
+              href="/christmas"
+              className="font-semibold text-[#e8c677] underline underline-offset-4 hover:no-underline"
+            >
+              Read our greeting
+            </Link>
           </p>
         </div>
       )}
