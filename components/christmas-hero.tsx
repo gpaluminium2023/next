@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { christmasDisplay } from "@/lib/christmas-font";
-import { christmasSeason } from "@/lib/promo";
+import { blackFridayOffer, christmasSeason } from "@/lib/promo";
 import styles from "./christmas-hero.module.css";
 
 // Deterministic values (no Math.random) so server and client markup match.
@@ -234,6 +234,14 @@ export function ChristmasHero() {
             Shop online
           </Link>
         </div>
+
+        {blackFridayOffer.enabled && (
+          <Link href={blackFridayOffer.path} className={styles.offer}>
+            <span className={styles.offerDot} aria-hidden="true" />
+            {blackFridayOffer.name}: {blackFridayOffer.discountLabel} · ends {blackFridayOffer.endsLabel}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
 
       <div className={styles.house}>

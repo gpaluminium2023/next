@@ -23,10 +23,12 @@ export function PromoStrip() {
             <span aria-hidden="true" className="ml-1.5 text-[#e2bd6e]">✦</span>
           </p>
           <Link
-            href={christmasSeason.path}
+            href={blackFridayOffer.enabled ? blackFridayOffer.path : christmasSeason.path}
             className="font-semibold text-[#e8c677] underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c677]"
           >
-            See our roofing range
+            {blackFridayOffer.enabled
+              ? `${blackFridayOffer.name}: ${blackFridayOffer.discountLabel} until ${blackFridayOffer.endsLabel}`
+              : "See our roofing range"}
           </Link>
         </div>
       </aside>
@@ -45,7 +47,7 @@ export function PromoStrip() {
           <span className="font-heading font-bold uppercase tracking-wide">
             {blackFridayOffer.name}: {blackFridayOffer.discountLabel}
           </span>{" "}
-          from {blackFridayOffer.startsLabel}
+          {blackFridayOffer.startsLabel} to {blackFridayOffer.endsLabel}
         </p>
         <Link
           href={blackFridayOffer.path}

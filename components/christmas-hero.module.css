@@ -282,6 +282,37 @@
 
 .secondary:hover { text-decoration-color: var(--cream); }
 
+.offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgb(226 189 110 / 55%);
+  border-radius: 999px;
+  background: rgb(7 42 30 / 55%);
+  color: var(--gold-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.offer:hover { background: rgb(226 189 110 / 16%); border-color: var(--gold); }
+
+.offerDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #e0615b;
+  box-shadow: 0 0 0 0 rgb(224 97 91 / 60%);
+  animation: ping 2s ease-out infinite;
+}
+
+@keyframes ping {
+  to { box-shadow: 0 0 0 0.5rem rgb(224 97 91 / 0%); }
+}
+
 /* ───── House ───── */
 .house {
   position: relative;

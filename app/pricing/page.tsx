@@ -126,7 +126,7 @@ export default function PricingPage() {
               className="scroll-mt-24 rounded-sm border border-accent/40 bg-accent/5 p-6"
             >
               <p className="font-heading text-xs font-bold uppercase tracking-widest text-accent">
-                From {blackFridayOffer.startsLabel}
+                {blackFridayOffer.startsLabel} to {blackFridayOffer.endsLabel}
               </p>
               <h2 className="font-heading uppercase font-bold text-2xl md:text-3xl mt-2">
                 {blackFridayOffer.name}: {blackFridayOffer.discountLabel}
