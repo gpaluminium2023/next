@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { BlackFridayHero } from '@/components/black-friday-hero';
 import { ChristmasHero } from '@/components/christmas-hero';
 import { blackFridayOffer, christmasSeason, seasonalHeroActive } from '@/lib/promo';
+import { shareImage } from '@/lib/season-share';
 import { HeroSlideshow } from '@/components/hero-slideshow';
 import { FactoryVideo } from '@/components/factory-video';
 import { siteIdentity, yearsTrading } from '@/lib/site-identity';
@@ -33,21 +34,14 @@ export const metadata: Metadata = {
       "Lagos-based aluminium roofing company supplying roofing sheets, stone-coated tiles and flat sheets for projects across Nigeria.",
     url: "https://www.godspromisealuminiumroofing.com",
     type: "website",
-    images: [
-      {
-        url: "/logo.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Gods Promise Aluminium logo",
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aluminium Roofing Sheet Company in Lagos | Gods Promise Aluminium",
     description:
       "Lagos aluminium roofing company supplying roofing sheets, stone-coated tiles and accessories across Nigeria.",
-    images: ["/logo.jpeg"],
+    images: [shareImage.url],
   },
 };
 

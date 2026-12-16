@@ -1,3 +1,13 @@
+import type { ThemeName } from "@/lib/theme-config";
+
+/**
+ * The one switch for the sitewide seasonal look. "christmas" turns on the
+ * Christmas hero, greeting strip, footer band, evergreen site theme and share
+ * image together; "default" takes them all off. The Black Friday offer below
+ * is separate: it can run alongside either.
+ */
+export const siteSeason: Extract<ThemeName, "christmas" | "default"> = "christmas";
+
 /**
  * Black Friday offer: the one place its public facts live.
  *
@@ -34,11 +44,11 @@ export const blackFridayOffer = {
  *
  * Takes precedence over the Black Friday strip and homepage hero while
  * `enabled` is true. It carries no discount and no dates, so nothing here
- * needs owner confirmation beyond the flyer text. Set `enabled` to false
- * after the season and the Black Friday / factory hero logic resumes.
+ * needs owner confirmation beyond the flyer text. Set `siteSeason` to
+ * "default" after the season and the Black Friday / factory hero logic resumes.
  */
 export const christmasSeason = {
-  enabled: true,
+  enabled: siteSeason === "christmas",
   greeting: "Merry Christmas",
   subGreeting: "and a prosperous New Year",
   blessing: "May your home be filled with peace, love and joy.",

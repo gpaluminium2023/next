@@ -9,6 +9,9 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { localBusinessJsonLd, siteIdentity } from "@/lib/site-identity";
 import { CartProvider } from "@/lib/cart/cart-context";
 import { DeferredShell } from "@/components/deferred-shell";
+import { siteSeason } from "@/lib/promo";
+import { themes } from "@/lib/theme-config";
+import { shareImage } from "@/lib/season-share";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-heading",
@@ -36,21 +39,14 @@ export const metadata: Metadata = {
       "Premium aluminium roofing sheets, stone-coated tiles and accessories for Nigerian projects.",
     url: siteIdentity.siteUrl,
     type: "website",
-    images: [
-      {
-        url: siteIdentity.logoPath,
-        width: 1200,
-        height: 630,
-        alt: `${siteIdentity.brandName} logo`,
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteIdentity.brandName,
     description:
       "Roofing sheets, stone-coated tiles and accessories supplied and installed across Nigeria.",
-    images: [siteIdentity.logoPath],
+    images: [shareImage.url],
   },
   manifest: "/site.webmanifest",
   icons: {
@@ -89,7 +85,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${barlowCondensed.variable} ${dmSans.variable} antialiased bg-background text-foreground`}
+        className={`${barlowCondensed.variable} ${dmSans.variable} ${themes[siteSeason].bodyClass} antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"
