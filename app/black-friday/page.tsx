@@ -9,17 +9,17 @@ import { blackFridayOffer } from "@/lib/promo";
 import { siteIdentity } from "@/lib/site-identity";
 import { roofingQuoteGuideSlug } from "@/lib/roofing-quote-guide";
 
-const { name, discountLabel, startsLabel, example } = blackFridayOffer;
+const { name, discountLabel, startsLabel, endsLabel, example } = blackFridayOffer;
 
-// No year in the title or copy on purpose: the campaign year and end date were
-// not confirmed. Add them via lib/promo.ts once the owner confirms.
+// No year in the title or copy on purpose: the campaign year was not
+// confirmed. Add it via lib/promo.ts once the owner confirms.
 export const metadata: Metadata = {
   alternates: { canonical: blackFridayOffer.path },
   title: `Black Friday Roofing Deals: ${discountLabel} | ${siteIdentity.brandName}`,
-  description: `${name} at ${siteIdentity.brandName}: ${discountLabel} from ${startsLabel}. On a ${example.purchaseDisplay} purchase you save ${example.discountDisplay}. Ask us about aluminium roofing sheets, Aluzinc long-span, transparent fiberglass sheets and Gerard roofing nails.`,
+  description: `${name} at ${siteIdentity.brandName}: ${discountLabel} from ${startsLabel} to ${endsLabel}. On a ${example.purchaseDisplay} purchase you save ${example.discountDisplay}. Ask us about aluminium roofing sheets, Aluzinc long-span, transparent fiberglass sheets and Gerard roofing nails.`,
   openGraph: {
     title: `Black Friday: ${discountLabel} | ${siteIdentity.brandName}`,
-    description: `${discountLabel} from ${startsLabel}. Save ${example.discountDisplay} on a ${example.purchaseDisplay} purchase.`,
+    description: `${discountLabel} from ${startsLabel} to ${endsLabel}. Save ${example.discountDisplay} on a ${example.purchaseDisplay} purchase.`,
     url: `${siteIdentity.siteUrl}${blackFridayOffer.path}`,
     type: "website",
   },
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: `When does the ${name} offer start?`,
-    answer: `The offer starts on ${startsLabel}.`,
+    answer: `The offer starts on ${startsLabel} and ends on ${endsLabel}.`,
   },
   {
     question: "How do I get a Black Friday roofing quote?",
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: `When does the ${name} offer end?`,
     answer:
-      "The end date has not been announced yet. Call or WhatsApp us to confirm the offer is still running before you order.",
+      `The offer ends on ${endsLabel}. Call or WhatsApp us to confirm your price before you order.`,
   },
 ];
 
@@ -96,13 +96,13 @@ export default function BlackFridayPage() {
         <div className="h-1 w-full bg-accent" />
         <div className="container mx-auto max-w-4xl px-4 py-16 md:py-20">
           <p className="font-heading mb-3 text-xs font-bold uppercase tracking-widest text-accent">
-            {name} · from {startsLabel}
+            {name} · {startsLabel} to {endsLabel}
           </p>
           <h1 className="font-heading mb-4 text-balance text-4xl font-bold uppercase md:text-5xl lg:text-6xl">
             {name} Roofing Deals: {discountLabel}
           </h1>
           <p className="max-w-2xl text-base text-primary-foreground/80 md:text-lg">
-            From {startsLabel}, {siteIdentity.brandName} is offering{" "}
+            From {startsLabel} to {endsLabel}, {siteIdentity.brandName} is offering{" "}
             {discountLabel}. Talk to our team in Lagos to confirm your price
             before you pay.
           </p>

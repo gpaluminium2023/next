@@ -12,10 +12,23 @@ import {
 } from "lucide-react";
 import { Separator } from "./ui/separator";
 import { siteIdentity } from "@/lib/site-identity";
+import { christmasSeason } from "@/lib/promo";
 
 export function SiteFooter() {
   return (
     <footer className="w-full border-t border-border bg-muted/30">
+      {christmasSeason.enabled && (
+        <div className="border-b border-[#e2bd6e]/40 bg-[#0e3b2c] px-4 py-5 text-center text-[#f6efd9]">
+          <p className="font-heading text-lg font-bold uppercase tracking-[0.12em] text-[#e8c677]">
+            <span aria-hidden="true">✦ </span>
+            {christmasSeason.greeting} {christmasSeason.subGreeting}
+            <span aria-hidden="true"> ✦</span>
+          </p>
+          <p className="mt-1 text-sm text-[#f6efd9]/85">
+            {christmasSeason.thanks} {christmasSeason.motto}.
+          </p>
+        </div>
+      )}
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h3 className="text-lg font-semibold text-foreground">
