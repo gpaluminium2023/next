@@ -114,6 +114,20 @@
 	--sidebar-ring: oklch(0.55 0.19 27);
 }
 
+/* Christmas: evergreen replaces navy as the primary surface in light mode, and
+   the red eyebrow labels on those surfaces switch to gold so they stay legible.
+   Turned on by siteSeason in lib/promo.ts via the body class. */
+html:not(.dark) body.theme-christmas {
+	--primary: oklch(0.32 0.06 165);
+	--primary-foreground: oklch(0.98 0.01 90);
+	--secondary-foreground: oklch(0.32 0.06 165);
+	--sidebar-primary: oklch(0.32 0.06 165);
+}
+
+html:not(.dark) body.theme-christmas .bg-primary .text-accent {
+	color: #e2bd6e;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
