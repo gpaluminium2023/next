@@ -1,0 +1,410 @@
+/* Header takes on the same evergreen as the hero while it is on screen. */
+:global(body):has(.hero) [data-site-header] {
+  --background: #0b2f23;
+  --foreground: #f6efd9;
+  --muted: #14503b;
+  --muted-foreground: #cfd8c9;
+  --popover: #0e3b2c;
+  --popover-foreground: var(--foreground);
+  --border: rgb(226 189 110 / 28%);
+  --input: var(--border);
+  --accent: #e2bd6e;
+  --accent-foreground: #0b2f23;
+  background-color: rgb(11 47 35 / 96%);
+  color: var(--foreground);
+}
+
+:global(body):has(.hero) [data-site-header] a[href="/"] > img {
+  padding: 2px;
+  border-radius: 2px;
+  background: oklch(0.97 0.004 80);
+}
+
+@media (max-width: 39.99rem) {
+  :global(body):has(.hero) [data-site-header] a[href="/"] > span {
+    display: block;
+    max-width: 6rem;
+    font-size: 0.875rem;
+  }
+}
+
+.hero {
+  --gold: #e2bd6e;
+  --gold-soft: #f1d9a0;
+  --cream: #f6efd9;
+  --pine: #0b2f23;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--cream);
+  text-align: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 1rem 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 2.6%) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 70% 55% at 50% 30%, #17563f 0%, #0e3b2c 55%, #072a1e 100%);
+}
+
+/* Thin gold keyline inset from the edges, like the flyer. */
+.frame {
+  position: absolute;
+  inset: clamp(0.5rem, 1.6vw, 1.25rem);
+  border: 1px solid rgb(226 189 110 / 55%);
+  border-radius: 1.5rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ───── Snow ───── */
+.snow {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: white;
+  opacity: var(--o);
+  filter: blur(var(--b, 0));
+  animation: fall var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--sway), 55cqh, 0); }
+  100% { transform: translate3d(0, 112cqh, 0); }
+}
+
+/* ───── Twinkling stars ───── */
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: var(--gold-soft);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle var(--d) ease-in-out var(--delay) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ───── Baubles & sprigs ───── */
+.bauble {
+  position: absolute;
+  top: clamp(0.5rem, 1.6vw, 1.25rem);
+  left: var(--left, auto);
+  right: var(--right, auto);
+  width: var(--w);
+  z-index: 2;
+  transform-origin: 50% 0;
+  animation: swing 5.5s ease-in-out var(--delay, 0s) infinite alternate;
+  pointer-events: none;
+}
+
+.bauble svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+@keyframes swing {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+
+.sprig {
+  position: absolute;
+  top: clamp(0.5rem, 1.6vw, 1.25rem);
+  width: clamp(7rem, 20vw, 17rem);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.sprigLeft { left: clamp(0.5rem, 1.6vw, 1.25rem); }
+.sprigRight { right: clamp(0.5rem, 1.6vw, 1.25rem); transform: scaleX(-1); }
+
+/* ───── Copy ───── */
+.content {
+  position: relative;
+  z-index: 3;
+  margin: 0 auto;
+  max-width: 80rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brandName {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.motto {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+  font-family: var(--font-christmas), Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.merry,
+.christmas {
+  display: block;
+  /* Italic swashes overhang the box; clip-text paints only inside it. */
+  padding-inline: 0.14em;
+  margin-inline: -0.14em;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 50%, 0 0;
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both, sheen 2.6s ease-out 0.8s 1 forwards;
+}
+
+.merry {
+  font-size: clamp(3rem, 10.5vw, 7.75rem);
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 85%) 50%, transparent 62%),
+    linear-gradient(180deg, #f0d48c 10%, #d9b062 55%, #b98f45);
+  animation-delay: 0.15s, 0.9s;
+}
+
+.christmas {
+  margin-top: -0.06em;
+  font-size: clamp(3.75rem, 16vw, 11.5rem);
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgb(255 244 205 / 95%) 50%, transparent 62%),
+    linear-gradient(180deg, #fffaea 15%, #f6efd9 55%, #e4d6aa);
+  filter: drop-shadow(0 0.04em 0.05em rgb(0 0 0 / 35%));
+  animation-delay: 0.3s, 1.05s;
+}
+
+@keyframes sheen {
+  to { background-position: 0% 50%, 0 0; }
+}
+
+.kicker {
+  margin: clamp(1rem, 2.5vw, 1.75rem) 0 0;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.kicker::before,
+.kicker::after {
+  content: "";
+  display: inline-block;
+  width: clamp(1.5rem, 6vw, 4rem);
+  height: 1px;
+  vertical-align: middle;
+  margin: 0 0.9em;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.kicker::after { transform: scaleX(-1); }
+
+.blessing {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 2.1vw, 1.25rem);
+  line-height: 1.55;
+  color: rgb(246 239 217 / 92%);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+.primary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f0d48c, #d9b062);
+  color: var(--pine);
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgb(226 189 110 / 28%);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(226 189 110 / 40%); }
+
+.secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: rgb(246 239 217 / 45%);
+  text-underline-offset: 5px;
+}
+
+.secondary:hover { text-decoration-color: var(--cream); }
+
+/* ───── House ───── */
+.house {
+  position: relative;
+  z-index: 2;
+  width: min(46rem, 100%);
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+  animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+.house svg { display: block; width: 100%; height: auto; }
+
+.glow { animation: glow 4s ease-in-out infinite alternate; }
+.apex { transform-origin: 400px 30px; animation: twinkle 3.2s ease-in-out infinite; }
+
+@keyframes glow {
+  from { opacity: 0.25; }
+  to { opacity: 0.8; }
+}
+
+/* ───── Category card ───── */
+.card {
+  position: relative;
+  z-index: 4;
+  margin: -0.5rem auto 0;
+  max-width: 56rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2.25rem) 1.25rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: linear-gradient(180deg, #fbf5e2, #f3ead0);
+  color: #0e3b2c;
+  box-shadow: 0 -10px 40px rgb(0 0 0 / 28%);
+  text-align: center;
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  margin-top: 1rem;
+  border-top: 1px solid rgb(185 143 69 / 55%);
+}
+
+@media (min-width: 40rem) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .cell:nth-child(odd) { border-right: 1px solid rgb(185 143 69 / 55%); }
+  .cell:nth-child(n + 3) { border-top: 1px solid rgb(185 143 69 / 55%); }
+}
+
+@media (max-width: 39.99rem) {
+  .cell + .cell { border-top: 1px solid rgb(185 143 69 / 40%); }
+}
+
+.cell {
+  display: block;
+  padding: 1.1rem 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.cell:hover { background: rgb(226 189 110 / 18%); }
+.cell:focus-visible { outline: 2px solid #b98f45; outline-offset: -2px; }
+
+.cellTitle {
+  display: block;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cellList {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: #4a5b52;
+}
+
+.services {
+  margin: 0.5rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(185 143 69 / 55%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9b3b32;
+}
+
+.branches {
+  margin: 0.4rem 0 0;
+  padding-bottom: 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #7a6a3e;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 40rem) {
+  .sprig { width: 6.5rem; }
+  .bauble { --w: 1.75rem !important; }
+  .card { margin-top: -0.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .snow { display: none; }
+  .merry, .christmas { background-position: 0% 50%, 0 0; }
+}
+
+@media (forced-colors: active) {
+  .merry, .christmas { color: CanvasText; }
+}

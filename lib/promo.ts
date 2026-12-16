@@ -26,3 +26,24 @@ export const blackFridayOffer = {
   },
   path: "/black-friday",
 } as const;
+
+/**
+ * Christmas greeting: wording taken from the owner's Christmas flyer.
+ *
+ * Takes precedence over the Black Friday strip and homepage hero while
+ * `enabled` is true. It carries no discount and no dates, so nothing here
+ * needs owner confirmation beyond the flyer text. Set `enabled` to false
+ * after the season and the Black Friday / factory hero logic resumes.
+ */
+export const christmasSeason = {
+  enabled: true,
+  greeting: "Merry Christmas",
+  subGreeting: "and a prosperous New Year",
+  blessing: "May your home be filled with peace, love and joy.",
+  thanks: "Thank you for trusting us throughout 2026.",
+  motto: "In God we trust",
+  path: "/products",
+} as const;
+
+/** True while any seasonal campaign owns the homepage hero. */
+export const seasonalHeroActive = christmasSeason.enabled || blackFridayOffer.enabled;

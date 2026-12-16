@@ -4,7 +4,8 @@ import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { BlackFridayHero } from '@/components/black-friday-hero';
-import { blackFridayOffer } from '@/lib/promo';
+import { ChristmasHero } from '@/components/christmas-hero';
+import { blackFridayOffer, christmasSeason, seasonalHeroActive } from '@/lib/promo';
 import { HeroSlideshow } from '@/components/hero-slideshow';
 import { FactoryVideo } from '@/components/factory-video';
 import { siteIdentity, yearsTrading } from '@/lib/site-identity';
@@ -53,21 +54,21 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
     <div>
-      {blackFridayOffer.enabled ? <BlackFridayHero /> : <FactoryHero />}
-      {!blackFridayOffer.enabled && <CompanyStats />}
+      {christmasSeason.enabled ? <ChristmasHero /> : blackFridayOffer.enabled ? <BlackFridayHero /> : <FactoryHero />}
+      {!seasonalHeroActive && <CompanyStats />}
 
       {/* ── PRODUCTS ────────────────────────────────────────────── */}
       <section className="bg-background py-16">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              {!blackFridayOffer.enabled && (
+              {!seasonalHeroActive && (
                 <p className="mb-2 font-heading text-xs font-bold uppercase tracking-[0.28em] text-accent">
                   Our Products
                 </p>
               )}
               <h2 className="font-heading text-3xl font-bold uppercase leading-none tracking-tight md:text-4xl">
-                {blackFridayOffer.enabled ? "Explore our roofing range" : "Built for Nigeria’s Climate"}
+                {seasonalHeroActive ? "Explore our roofing range" : "Built for Nigeria’s Climate"}
               </h2>
             </div>
             <Button
@@ -107,7 +108,7 @@ export default function Home() {
         </div>
       </section>
 
-      {blackFridayOffer.enabled && <CompanyStats />}
+      {seasonalHeroActive && <CompanyStats />}
 
       {/* ── CUT TO LENGTH ───────────────────────────────────────── */}
       {/* Portrait footage in a portrait frame — the clip is 480x848, so it is
